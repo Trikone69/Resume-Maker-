@@ -353,19 +353,27 @@ export const LandingPage: React.FC<Props> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans selection:bg-fuchsia-500 selection:text-white overflow-x-hidden">
+    <div id="top" className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans selection:bg-fuchsia-500 selection:text-white overflow-x-hidden">
       {/* Top Navbar */}
       <nav className="border-b border-zinc-800/80 bg-black/90 backdrop-blur-xl sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3 group">
-          <BrandLogo size="md" />
-          <div className="flex items-center">
-            <span className="font-black text-lg tracking-tight text-white">
+        <div className="flex items-center gap-3">
+          <a
+            href="#top"
+            className="flex items-center gap-3 group"
+            title="AuraCV Home"
+          >
+            <BrandLogo size="md" />
+            <span className="font-black text-lg tracking-tight text-white group-hover:opacity-90 transition">
               Aura<span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-lime-400 bg-clip-text text-transparent">CV</span>
             </span>
-            <span className="text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/30 ml-2.5 hidden sm:inline-flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3" /> 100% ATS Ready
-            </span>
-          </div>
+          </a>
+          <a
+            href="#scanner-demo"
+            className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/30 hover:bg-lime-400/20 hidden sm:inline-flex items-center gap-1 transition"
+            title="Jump to Live ATS Scanner"
+          >
+            <ShieldCheck className="w-3 h-3" /> 100% ATS Ready
+          </a>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -416,36 +424,116 @@ export const LandingPage: React.FC<Props> = ({
         {/* Subtle neon aura glow on pure black */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] bg-gradient-to-r from-cyan-500/15 via-fuchsia-500/15 to-lime-400/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
-        {/* Floating Gen-Z Aesthetic Stickers (Desktop / Tablet) */}
+        {/* Floating Gen-Z Aesthetic Stickers (Desktop / Tablet) — Moving + Hyperlinked */}
         <div className="hidden lg:block pointer-events-auto">
-          <div className="absolute top-12 left-4 xl:left-8 animate-float-slow cursor-default">
-            <StickerAtsPass className="-rotate-6" />
+          <div className="absolute top-12 left-4 xl:left-8 animate-float-slow">
+            <StickerAtsPass
+              href="#scanner-demo"
+              title="Test Live ATS Scanner"
+              className="-rotate-6"
+            />
           </div>
-          <div className="absolute top-28 right-4 xl:right-8 animate-float-reverse cursor-default">
-            <StickerMainCharacter className="rotate-6" />
+          <div className="absolute top-28 right-4 xl:right-8 animate-float-reverse">
+            <StickerMainCharacter
+              href="#templates"
+              title="Browse 20 Main-Character Templates"
+              className="rotate-6"
+            />
           </div>
-          <div className="absolute bottom-36 left-6 xl:left-12 animate-float-reverse cursor-default">
-            <StickerNoCapPdf className="-rotate-3" />
+          <div className="absolute bottom-36 left-6 xl:left-12 animate-float-reverse">
+            <StickerNoCapPdf
+              href="#how-it-works"
+              title="See Zero-Border Vector PDF Tech"
+              className="-rotate-3"
+            />
           </div>
-          <div className="absolute bottom-32 right-8 xl:right-12 animate-float-slow cursor-default">
-            <StickerHiredBolt className="rotate-6" />
+          <div className="absolute bottom-32 right-8 xl:right-12 animate-float-slow">
+            <StickerHiredBolt
+              href="#jobs"
+              title="Jump to Instant Job Presets"
+              className="rotate-6"
+            />
           </div>
-          <StickerY2KChromeStar className="w-11 h-11 absolute top-14 right-28 opacity-90 -rotate-12" />
-          <StickerY2KChromeStar className="w-8 h-8 absolute bottom-44 left-32 opacity-80 rotate-12" />
+          <StickerY2KChromeStar
+            href="#templates"
+            title="Explore 20 Templates"
+            className="w-11 h-11 absolute top-14 right-28 opacity-90"
+          />
+          <StickerY2KChromeStar
+            href="#app-download"
+            title="Install AuraCV App"
+            className="w-8 h-8 absolute bottom-44 left-32 opacity-85"
+          />
         </div>
 
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-sm">
-          <Sparkles className="w-3.5 h-3.5 text-lime-400" />
-          <span className="font-bold text-white">AuraCV Drop:</span>
-          <span>20 ATS Templates • Pure Black Studio • Borderless PDF</span>
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-sm">
+          <a href="#templates" className="inline-flex items-center gap-1.5 font-bold text-white hover:text-lime-300 transition">
+            <Sparkles className="w-3.5 h-3.5 text-lime-400" /> AuraCV Drop:
+          </a>
+          <a href="#templates" className="hover:text-cyan-300 underline decoration-zinc-700 hover:decoration-cyan-400 underline-offset-4 transition">
+            20 ATS Templates
+          </a>
+          <span className="text-zinc-600">•</span>
+          <a
+            href="#studio"
+            onClick={(e) => {
+              e.preventDefault();
+              onStartBuilding();
+            }}
+            className="hover:text-purple-300 underline decoration-zinc-700 hover:decoration-purple-400 underline-offset-4 transition"
+          >
+            Pure Black Studio
+          </a>
+          <span className="text-zinc-600">•</span>
+          <a href="#how-it-works" className="hover:text-lime-300 underline decoration-zinc-700 hover:decoration-lime-400 underline-offset-4 transition">
+            Borderless PDF
+          </a>
         </div>
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-tight max-w-4xl">
-          Build <span className="bg-gradient-to-r from-cyan-300 via-purple-400 to-lime-300 bg-clip-text text-transparent">Main-Character Resumes</span> That Beat Every ATS.
+          Build{' '}
+          <a
+            href="#templates"
+            className="bg-gradient-to-r from-cyan-300 via-purple-400 to-lime-300 bg-clip-text text-transparent hover:underline decoration-cyan-400/60 underline-offset-8 transition"
+          >
+            Main-Character Resumes
+          </a>{' '}
+          That{' '}
+          <a
+            href="#scanner-demo"
+            className="hover:text-cyan-300 underline decoration-zinc-800 hover:decoration-cyan-400 underline-offset-8 transition"
+          >
+            Beat Every ATS
+          </a>
+          .
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed font-normal">
-          Built for Workday, Taleo, Greenhouse & Lever without killing your vibe. Live click-to-type editing, real-time keyword scoring, and clean zero-border vector PDF exports.
+          Built for{' '}
+          <a href="#how-it-works" className="text-zinc-200 hover:text-cyan-300 underline decoration-zinc-700 underline-offset-4 transition">Workday</a>,{' '}
+          <a href="#how-it-works" className="text-zinc-200 hover:text-cyan-300 underline decoration-zinc-700 underline-offset-4 transition">Taleo</a>,{' '}
+          <a href="#how-it-works" className="text-zinc-200 hover:text-cyan-300 underline decoration-zinc-700 underline-offset-4 transition">Greenhouse</a> &{' '}
+          <a href="#how-it-works" className="text-zinc-200 hover:text-cyan-300 underline decoration-zinc-700 underline-offset-4 transition">Lever</a>{' '}
+          without killing your vibe.{' '}
+          <a
+            href="#studio"
+            onClick={(e) => {
+              e.preventDefault();
+              onStartBuilding();
+            }}
+            className="text-cyan-300 hover:text-cyan-200 underline decoration-cyan-500/40 underline-offset-4 transition"
+          >
+            Live click-to-type editing
+          </a>
+          ,{' '}
+          <a href="#scanner-demo" className="text-purple-300 hover:text-purple-200 underline decoration-purple-500/40 underline-offset-4 transition">
+            real-time keyword scoring
+          </a>
+          , and clean{' '}
+          <a href="#how-it-works" className="text-lime-300 hover:text-lime-200 underline decoration-lime-500/40 underline-offset-4 transition">
+            zero-border vector PDF exports
+          </a>
+          .
         </p>
 
         {/* Action Buttons */}
@@ -466,43 +554,64 @@ export const LandingPage: React.FC<Props> = ({
           </a>
         </div>
 
-        {/* Mobile / Tablet Compact Aesthetic Stickers Strip */}
+        {/* Mobile / Tablet Compact Animated + Hyperlinked Stickers Strip */}
         <div className="mt-8 flex lg:hidden flex-wrap justify-center items-center gap-2.5">
-          <StickerAtsPass className="-rotate-2" />
-          <StickerMainCharacter className="rotate-2" />
-          <StickerNoCapPdf className="-rotate-1" />
-          <StickerHiredBolt className="rotate-2" />
+          <StickerAtsPass href="#scanner-demo" className="-rotate-2" />
+          <StickerMainCharacter href="#templates" className="rotate-2" />
+          <StickerNoCapPdf href="#how-it-works" className="-rotate-1" />
+          <StickerHiredBolt href="#jobs" className="rotate-2" />
         </div>
 
-        {/* Feature Highlights Pills */}
+        {/* Feature Highlights Pills — Hyperlinked */}
         <div className="mt-8 flex flex-wrap justify-center items-center gap-3 text-xs text-zinc-300">
-          <span className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center gap-1.5">
+          <a
+            href="#how-it-works"
+            className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-lime-400/60 hover:text-white flex items-center gap-1.5 transition"
+          >
             <Check className="w-3.5 h-3.5 text-lime-400" /> True Vector PDF (Zero Black Border)
-          </span>
-          <span className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center gap-1.5">
+          </a>
+          <a
+            href="#studio"
+            onClick={(e) => {
+              e.preventDefault();
+              onStartBuilding();
+            }}
+            className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-cyan-400/60 hover:text-white flex items-center gap-1.5 transition"
+          >
             <Edit3 className="w-3.5 h-3.5 text-cyan-400" /> Direct Click-to-Type Live Editing
-          </span>
-          <span className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center gap-1.5">
+          </a>
+          <a
+            href="#faq"
+            className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-purple-400/60 hover:text-white flex items-center gap-1.5 transition"
+          >
             <ShieldCheck className="w-3.5 h-3.5 text-purple-400" /> 100% Client-Side & Private
-          </span>
-          <span className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center gap-1.5">
+          </a>
+          <a
+            href="#scanner-demo"
+            className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-amber-400/60 hover:text-white flex items-center gap-1.5 transition"
+          >
             <Zap className="w-3.5 h-3.5 text-amber-400" /> Instant Job Description Scanner
-          </span>
+          </a>
         </div>
 
-        {/* Trust Badges */}
+        {/* Trust Badges — Hyperlinked */}
         <div className="mt-14 pt-8 border-t border-zinc-800/80 w-full flex flex-col items-center">
-          <span className="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-4">
+          <a
+            href="#scanner-demo"
+            className="text-xs uppercase tracking-widest text-zinc-500 hover:text-cyan-400 font-semibold mb-4 transition"
+          >
             Tested & 100% Parseable Across Top Enterprise ATS Platforms
-          </span>
-          <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10 text-zinc-400 font-bold text-sm tracking-wide opacity-85">
-            <span>Workday</span>
-            <span>Greenhouse</span>
-            <span>Taleo / Oracle</span>
-            <span>Lever</span>
-            <span>iCIMS</span>
-            <span>BambooHR</span>
-            <span>Ashby</span>
+          </a>
+          <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10 text-zinc-400 font-bold text-sm tracking-wide">
+            {['Workday', 'Greenhouse', 'Taleo / Oracle', 'Lever', 'iCIMS', 'BambooHR', 'Ashby'].map((ats) => (
+              <a
+                key={ats}
+                href="#scanner-demo"
+                className="opacity-80 hover:opacity-100 hover:text-cyan-300 transition underline-offset-4 hover:underline"
+              >
+                {ats}
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -513,13 +622,18 @@ export const LandingPage: React.FC<Props> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                <a href="#templates" className="text-xs font-bold uppercase tracking-wider text-cyan-400 hover:text-cyan-300 transition">
                   Curated Resume Gallery
-                </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                </a>
+                <a href="#templates" className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
                   20 ATS-Optimized Designs
-                </span>
-                <StickerAuraStamp label="20 AESTHETIC DROPS" className="rotate-2 scale-90" />
+                </a>
+                <StickerAuraStamp
+                  href="#jobs"
+                  label="20 AESTHETIC DROPS"
+                  title="Jump to Role Presets"
+                  className="rotate-2 scale-90"
+                />
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">
                 Choose Your Template & Start Editing
@@ -563,12 +677,22 @@ export const LandingPage: React.FC<Props> = ({
 
                 <div>
                   <div className="flex items-center justify-between mb-2 mt-1">
-                    <span className="font-bold text-base text-zinc-100 group-hover:text-cyan-300 transition">
+                    <a
+                      href="#studio"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectTemplate(tmpl.id);
+                      }}
+                      className="font-bold text-base text-zinc-100 group-hover:text-cyan-300 hover:underline transition"
+                    >
                       {tmpl.name}
-                    </span>
-                    <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/25">
+                    </a>
+                    <a
+                      href="#scanner-demo"
+                      className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/25 hover:bg-lime-400/20 transition"
+                    >
                       {tmpl.score}
-                    </span>
+                    </a>
                   </div>
 
                   <div className="flex items-center gap-2 mb-3">
@@ -651,9 +775,17 @@ export const LandingPage: React.FC<Props> = ({
                   <span className="text-[10px] text-zinc-400 block font-semibold">Simulated Match</span>
                   <span className="text-2xl font-black text-lime-400">{currentDemo.score}%</span>
                 </div>
-                <div className="w-12 h-12 rounded-xl bg-lime-400/15 border border-lime-400/30 flex items-center justify-center text-lime-400">
+                <a
+                  href="#studio"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onStartBuilding();
+                  }}
+                  title="Open Studio ATS Scanner"
+                  className="w-12 h-12 rounded-xl bg-lime-400/15 border border-lime-400/30 hover:border-lime-400 hover:scale-105 flex items-center justify-center text-lime-400 transition"
+                >
                   <ShieldCheck className="w-7 h-7" />
-                </div>
+                </a>
               </div>
             </div>
 
@@ -812,10 +944,21 @@ export const LandingPage: React.FC<Props> = ({
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <div className="flex items-center justify-center gap-2 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+              <a href="#app-download" className="text-xs font-bold uppercase tracking-wider text-cyan-400 hover:text-cyan-300 transition">
                 Desktop & Mobile App Experience
-              </span>
-              <StickerAuraStamp label="INSTALL AS APP" className="-rotate-2 scale-90" />
+              </a>
+              <StickerAuraStamp
+                href="#app-download"
+                onClick={(e) => {
+                  if (onPromptInstall) {
+                    e.preventDefault();
+                    onPromptInstall();
+                  }
+                }}
+                label="INSTALL AS APP"
+                title="Install AuraCV App"
+                className="-rotate-2 scale-90"
+              />
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
               Install AuraCV as a Standalone App
@@ -830,12 +973,27 @@ export const LandingPage: React.FC<Props> = ({
             <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                  <a
+                    href="#install-desktop"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onPromptInstall?.();
+                    }}
+                    title="Install Desktop App"
+                    className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 hover:border-cyan-400 hover:scale-110 flex items-center justify-center text-cyan-400 transition"
+                  >
                     <Laptop className="w-5 h-5" />
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                  </a>
+                  <a
+                    href="#install-desktop"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onPromptInstall?.();
+                    }}
+                    className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 hover:bg-cyan-500/20 transition"
+                  >
                     Windows • macOS • Linux
-                  </span>
+                  </a>
                 </div>
                 <h3 className="text-base font-bold text-white mb-1.5">Desktop Application</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed mb-4">
@@ -872,12 +1030,27 @@ export const LandingPage: React.FC<Props> = ({
             <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                  <a
+                    href="#install-mobile"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onPromptInstall?.();
+                    }}
+                    title="Install Mobile App"
+                    className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 hover:border-purple-400 hover:scale-110 flex items-center justify-center text-purple-400 transition"
+                  >
                     <Smartphone className="w-5 h-5" />
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                  </a>
+                  <a
+                    href="#install-mobile"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onPromptInstall?.();
+                    }}
+                    className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 hover:bg-purple-500/20 transition"
+                  >
                     Android • iPhone • iPad
-                  </span>
+                  </a>
                 </div>
                 <h3 className="text-base font-bold text-white mb-1.5">Mobile Application</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed mb-4">
@@ -957,7 +1130,15 @@ export const LandingPage: React.FC<Props> = ({
       <section className="px-6 py-16 text-center border-t border-zinc-800/80 bg-black relative overflow-hidden">
         <div className="max-w-2xl mx-auto space-y-4 relative z-10">
           <div className="flex justify-center">
-            <StickerMainCharacter className="-rotate-2 scale-90" />
+            <StickerMainCharacter
+              href="#studio"
+              onClick={(e) => {
+                e.preventDefault();
+                onStartBuilding();
+              }}
+              title="Open AuraCV Studio"
+              className="-rotate-2 scale-90"
+            />
           </div>
           <h2 className="text-3xl font-extrabold text-white">
             Ready to Beat the ATS and Land Interviews?
@@ -979,13 +1160,16 @@ export const LandingPage: React.FC<Props> = ({
 
       {/* Footer */}
       <footer className="border-t border-zinc-800/80 py-6 px-6 text-center text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-3 max-w-6xl mx-auto w-full bg-black">
-        <div className="flex items-center gap-2">
+        <a href="#top" className="flex items-center gap-2 hover:text-zinc-200 transition">
           <BrandLogo size="sm" />
           <span>AuraCV — Free & Open Source ATS Resume Studio. Tested on Workday, Taleo, Greenhouse & Lever.</span>
-        </div>
-        <div className="flex items-center gap-4 text-zinc-400">
+        </a>
+        <div className="flex flex-wrap items-center justify-center gap-4 text-zinc-400">
           <a href="#templates" className="hover:text-white transition">Templates</a>
+          <a href="#app-download" className="hover:text-cyan-300 transition">Get App</a>
           <a href="#jobs" className="hover:text-white transition">Presets</a>
+          <a href="#scanner-demo" className="hover:text-white transition">ATS Scanner</a>
+          <a href="#faq" className="hover:text-white transition">FAQ</a>
           <a href="https://github.com/Trikone69/Resume-Maker-" target="_blank" rel="noreferrer" className="hover:text-white transition flex items-center gap-1">
             GitHub Repo <ExternalLink className="w-3 h-3" />
           </a>

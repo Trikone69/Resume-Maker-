@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     @apply bg-black text-zinc-100 font-sans;
@@ -129,13 +133,25 @@
 }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(-6deg); }
-  50% { transform: translateY(-7px) rotate(-3deg); }
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(-6deg); }
+  50% { transform: translate3d(4px, -10px, 0) rotate(-2deg); }
 }
 
 @keyframes floatReverse {
-  0%, 100% { transform: translateY(0px) rotate(6deg); }
-  50% { transform: translateY(7px) rotate(3deg); }
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(6deg); }
+  50% { transform: translate3d(-4px, 10px, 0) rotate(2deg); }
+}
+
+@keyframes stickerWiggle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg) scale(1); }
+  25% { transform: translate3d(2px, -4px, 0) rotate(2deg) scale(1.03); }
+  50% { transform: translate3d(0, -6px, 0) rotate(-1deg) scale(1.04); }
+  75% { transform: translate3d(-2px, -3px, 0) rotate(3deg) scale(1.02); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { transform: rotate(-10deg) scale(1); filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.45)); }
+  50% { transform: rotate(18deg) scale(1.16); filter: drop-shadow(0 0 16px rgba(163, 230, 53, 0.75)); }
 }
 
 .animate-fadeIn {
@@ -143,9 +159,17 @@
 }
 
 .animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
+  animation: floatSlow 4.2s ease-in-out infinite;
 }
 
 .animate-float-reverse {
-  animation: floatReverse 6s ease-in-out infinite;
+  animation: floatReverse 4.8s ease-in-out infinite;
+}
+
+.animate-sticker-wiggle {
+  animation: stickerWiggle 4s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 3.6s ease-in-out infinite;
 }
