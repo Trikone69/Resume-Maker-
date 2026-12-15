@@ -1,0 +1,45 @@
+{
+  "name": "ResumeForge — ATS-Optimized Resume Builder",
+  "short_name": "ResumeForge",
+  "description": "Build 100% ATS-optimized resumes that beat applicant tracking systems and land interviews.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0284c7",
+  "background_color": "#020617",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "productivity",
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./resume-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Build Resume",
+      "url": "./",
+      "description": "Open ResumeForge Studio and start building your ATS resume"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "appId": "com.trikone.resumeforge",
+  "appName": "ResumeForge",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

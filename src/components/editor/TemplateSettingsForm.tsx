@@ -16,6 +16,41 @@ const TEMPLATES: { id: TemplateId; name: string; tag: string; description: strin
     score: '99% ATS Friendly'
   },
   {
+    id: 'federal-usajobs',
+    name: 'Federal Government & USAJOBS',
+    tag: 'OPM & Federal Standard',
+    description: 'Official federal format with GS Series, Security Clearance, hours per week, supervisor contacts, and KSA competencies.',
+    score: '99% ATS Friendly'
+  },
+  {
+    id: 'cybersecurity-infosec',
+    name: 'Cybersecurity & SOC Defense',
+    tag: 'Infosec & SOC Lead',
+    description: 'Designed for cybersecurity engineers and analysts with SIEM tooling matrix, threat defense callouts, and security certs.',
+    score: '99% ATS Friendly'
+  },
+  {
+    id: 'data-ai-scientist',
+    name: 'Data Science & AI / ML Specialist',
+    tag: 'ML & Big Data',
+    description: 'Highlights machine learning models, statistical evaluation metrics, big data pipelines, and Kaggle/research benchmarks.',
+    score: '98% ATS Friendly'
+  },
+  {
+    id: 'entry-internship',
+    name: 'Early Career & Campus Graduate',
+    tag: 'Students & Interns',
+    description: 'Optimized for campus recruitment, internships, and new grads with education, capstone projects, and coursework upfront.',
+    score: '99% ATS Friendly'
+  },
+  {
+    id: 'executive-board',
+    name: 'C-Suite & Board of Directors',
+    tag: 'CEO & Advisory Board',
+    description: 'Prestige corporate leadership format highlighting enterprise governance, P&L ownership, M&A transactions, and shareholder return.',
+    score: '99% ATS Friendly'
+  },
+  {
     id: 'ivy-league',
     name: 'Ivy League & Academic',
     tag: 'Academic & Research CV',

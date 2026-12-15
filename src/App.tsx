@@ -14,6 +14,8 @@ import { ResumeRenderer } from './templates/ResumeRenderer';
 import { ATSScoreModal } from './components/ats/ATSScoreModal';
 import { ExportModal } from './components/export/ExportModal';
 import { LandingPage } from './components/landing/LandingPage';
+import { InstallAppModal } from './components/common/InstallAppModal';
+import { usePWA } from './utils/usePWA';
 
 import {
   FileText,
@@ -37,7 +39,8 @@ import {
   Eye,
   Edit3,
   Home,
-  Check
+  Check,
+  DownloadCloud
 } from 'lucide-react';
 
 type EditorTab = 
@@ -55,6 +58,7 @@ const JD_STORAGE_KEY = 'ats_resume_jd_v3';
 
 export const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<'studio' | 'landing'>('landing');
+  const pwa = usePWA();
 
   const [resumeData, setResumeData] = useState<ResumeData>(() => {
     try {
@@ -261,6 +265,9 @@ export const App: React.FC = () => {
           setCurrentView('studio');
         }}
         onSelectProfile={(profileId) => loadSampleProfile(profileId)}
+        onPromptInstall={pwa.promptInstall}
+        canInstallNatively={pwa.canInstallNatively}
+        isInstalled={pwa.isInstalled}
       />
     );
   }
@@ -338,6 +345,19 @@ export const App: React.FC = () => {
           >
             <RotateCcw className="w-4 h-4" />
           </button>
+
+          {/* Install App Button */}
+          {!pwa.isInstalled && (
+            <button
+              type="button"
+              onClick={pwa.promptInstall}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 border border-sky-700/60 rounded-lg text-xs font-semibold transition"
+              title="Install ResumeForge as Desktop or Mobile App"
+            >
+              <DownloadCloud className="w-3.5 h-3.5 text-sky-400" />
+              <span className="hidden xl:inline">Install App</span>
+            </button>
+          )}
 
           {/* Export / Download Buttons */}
           <button
@@ -599,6 +619,14 @@ export const App: React.FC = () => {
         data={resumeData}
         onImportData={(imported) => setResumeData(imported)}
         onPrint={handlePrint}
+      />
+
+      <InstallAppModal
+        isOpen={pwa.isModalOpen}
+        onClose={pwa.closeModal}
+        onPromptInstall={pwa.promptInstall}
+        canInstallNatively={pwa.canInstallNatively}
+        isInstalled={pwa.isInstalled}
       />
     </div>
   );

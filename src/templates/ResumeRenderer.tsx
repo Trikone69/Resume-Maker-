@@ -15,6 +15,11 @@ import { TechLeadArchitect } from './TechLeadArchitect';
 import { StartupFounder } from './StartupFounder';
 import { ModernSidebarATS } from './ModernSidebarATS';
 import { MinimalistBold } from './MinimalistBold';
+import { FederalUSAJOBS } from './FederalUSAJOBS';
+import { CybersecurityInfosec } from './CybersecurityInfosec';
+import { DataAIScientist } from './DataAIScientist';
+import { EntryInternship } from './EntryInternship';
+import { ExecutiveBoard } from './ExecutiveBoard';
 
 interface Props {
   data: ResumeData;
@@ -28,6 +33,16 @@ export const ResumeRenderer: React.FC<Props> = ({ data, scale = 1, handlers, isE
 
   const renderTemplate = () => {
     switch (template) {
+      case 'federal-usajobs':
+        return <FederalUSAJOBS data={data} handlers={handlers} isEditable={isEditable} />;
+      case 'cybersecurity-infosec':
+        return <CybersecurityInfosec data={data} handlers={handlers} isEditable={isEditable} />;
+      case 'data-ai-scientist':
+        return <DataAIScientist data={data} handlers={handlers} isEditable={isEditable} />;
+      case 'entry-internship':
+        return <EntryInternship data={data} handlers={handlers} isEditable={isEditable} />;
+      case 'executive-board':
+        return <ExecutiveBoard data={data} handlers={handlers} isEditable={isEditable} />;
       case 'ivy-league':
         return <IvyLeagueAcademic data={data} handlers={handlers} isEditable={isEditable} />;
       case 'tech-lead':

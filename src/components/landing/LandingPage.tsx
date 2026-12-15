@@ -26,13 +26,19 @@ import {
   GraduationCap,
   Layers,
   HelpCircle,
-  ExternalLink
+  ExternalLink,
+  DownloadCloud,
+  Smartphone,
+  Laptop
 } from 'lucide-react';
 
 interface Props {
   onStartBuilding: () => void;
   onSelectTemplate: (templateId: TemplateId) => void;
   onSelectProfile: (profileId: string) => void;
+  onPromptInstall?: () => void;
+  canInstallNatively?: boolean;
+  isInstalled?: boolean;
 }
 
 interface TemplateCard {
@@ -56,6 +62,56 @@ const TEMPLATE_SHOWCASE: TemplateCard[] = [
     color: '#0f172a',
     badge: 'Universal #1',
     features: ['Single-column sequential DOM', 'High contrast headings', 'Workday & Taleo tested']
+  },
+  {
+    id: 'federal-usajobs',
+    name: 'Federal Government & USAJOBS',
+    cat: 'Legal',
+    score: '99% ATS Friendly',
+    desc: 'Official USAJOBS / OPM format with GS Series, Security Clearance, hours per week, supervisor contacts, and KSA competencies.',
+    color: '#1e3a8a',
+    badge: 'OPM USAJOBS',
+    features: ['GS Series & Pay Grade', 'Active Clearance status', 'KSA narrative format']
+  },
+  {
+    id: 'cybersecurity-infosec',
+    name: 'Cybersecurity & SOC Defense',
+    cat: 'Tech',
+    score: '99% ATS Friendly',
+    desc: 'Designed for cybersecurity engineers and analysts with SIEM tooling matrix, threat defense callouts, and security certs.',
+    color: '#0369a1',
+    badge: 'SOC & Infosec',
+    features: ['SIEM & Tooling matrix', 'Incident response metrics', 'Security certs callout']
+  },
+  {
+    id: 'data-ai-scientist',
+    name: 'Data Science & AI / ML Specialist',
+    cat: 'Tech',
+    score: '98% ATS Friendly',
+    desc: 'Highlights machine learning models, statistical evaluation metrics, big data pipelines, and Kaggle/research benchmarks.',
+    color: '#059669',
+    badge: 'AI & Machine Learning',
+    features: ['Model evaluation metrics', 'Big data stack', 'Production ML deployments']
+  },
+  {
+    id: 'entry-internship',
+    name: 'Early Career & Campus Graduate',
+    cat: 'Academic',
+    score: '99% ATS Friendly',
+    desc: 'Optimized for campus recruitment, internships, and new grads with education, capstone projects, and coursework upfront.',
+    color: '#0284c7',
+    badge: 'Students & Interns',
+    features: ['Education & coursework first', 'Capstone project focus', 'High-impact GPA / honors']
+  },
+  {
+    id: 'executive-board',
+    name: 'C-Suite & Board of Directors',
+    cat: 'Executive',
+    score: '99% ATS Friendly',
+    desc: 'Prestige corporate leadership format highlighting enterprise governance, P&L ownership, M&A transactions, and shareholder return.',
+    color: '#1e293b',
+    badge: 'CEO & Advisory Board',
+    features: ['Enterprise governance', 'P&L / EBITDA impact', 'Board directorships']
   },
   {
     id: 'ivy-league',
@@ -202,7 +258,10 @@ const TEMPLATE_SHOWCASE: TemplateCard[] = [
 export const LandingPage: React.FC<Props> = ({
   onStartBuilding,
   onSelectTemplate,
-  onSelectProfile
+  onSelectProfile,
+  onPromptInstall,
+  canInstallNatively,
+  isInstalled
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -300,9 +359,12 @@ export const LandingPage: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a href="#templates" className="text-xs font-semibold text-slate-300 hover:text-white hidden md:block transition">
-            15 Templates
+            20 Templates
+          </a>
+          <a href="#app-download" className="text-xs font-semibold text-sky-400 hover:text-sky-300 hidden sm:block transition">
+            Get App
           </a>
           <a href="#jobs" className="text-xs font-semibold text-slate-300 hover:text-white hidden md:block transition">
             Job Presets
@@ -316,6 +378,19 @@ export const LandingPage: React.FC<Props> = ({
           <a href="#faq" className="text-xs font-semibold text-slate-300 hover:text-white hidden lg:block transition">
             FAQ
           </a>
+
+          {/* Install App Button */}
+          {onPromptInstall && (
+            <button
+              type="button"
+              onClick={onPromptInstall}
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
+              title="Install as native Desktop or Mobile App"
+            >
+              <DownloadCloud className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{isInstalled ? 'App Ready' : 'Install App'}</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -335,7 +410,7 @@ export const LandingPage: React.FC<Props> = ({
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-300 mb-6 shadow-sm">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
           <span className="font-semibold text-white">New:</span>
-          <span>15 Curated ATS-Friendly Templates & Clean Borderless PDF Export</span>
+          <span>20 Curated ATS-Friendly Templates & Clean Borderless PDF Export</span>
         </div>
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-tight max-w-4xl">
@@ -360,7 +435,7 @@ export const LandingPage: React.FC<Props> = ({
             href="#templates"
             className="w-full sm:w-auto px-6 py-3.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2"
           >
-            <Palette className="w-4 h-4 text-sky-400" /> Explore 15 ATS Templates
+            <Palette className="w-4 h-4 text-sky-400" /> Explore 20 ATS Templates
           </a>
         </div>
 
@@ -407,7 +482,7 @@ export const LandingPage: React.FC<Props> = ({
                   Curated Resume Gallery
                 </span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
-                  15 ATS-Optimized Designs
+                  20 ATS-Optimized Designs
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
@@ -691,6 +766,109 @@ export const LandingPage: React.FC<Props> = ({
                   <span><strong>Job Description Matcher:</strong> Paste any job listing to see exact matched vs missing technical keywords.</span>
                 </li>
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DESKTOP & MOBILE APP SECTION */}
+      <section id="app-download" className="px-4 sm:px-6 py-16 border-t border-slate-800 bg-gradient-to-b from-slate-900/60 to-slate-950">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+              Desktop & Mobile App Experience
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Install ResumeForge as a Standalone App
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 mt-2">
+              Run ResumeForge directly on Windows, macOS, Android, and iOS. Enjoy offline access, instant 1-click launching from your desktop or home screen, and zero browser tab distractions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Desktop Card */}
+            <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+                    <Laptop className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                    Windows • macOS • Linux
+                  </span>
+                </div>
+                <h3 className="text-base font-bold text-white mb-1.5">Desktop Application</h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                  Install directly from Chrome or Edge into your Windows Start Menu, Taskbar, or Mac Dock. Runs in its own dedicated, clean window without browser URL bars.
+                </p>
+                <ul className="space-y-2 text-xs text-slate-300 mb-6">
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Instant launch from Windows Taskbar & Desktop</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Full offline caching & local auto-saving</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Direct True Vector PDF printing</span>
+                  </li>
+                </ul>
+              </div>
+
+              {onPromptInstall && (
+                <button
+                  type="button"
+                  onClick={onPromptInstall}
+                  className="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
+                >
+                  <DownloadCloud className="w-4 h-4" /> Install Desktop App
+                </button>
+              )}
+            </div>
+
+            {/* Mobile Card */}
+            <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                    <Smartphone className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                    Android • iPhone • iPad
+                  </span>
+                </div>
+                <h3 className="text-base font-bold text-white mb-1.5">Mobile Application</h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                  Install directly onto your phone's home screen. Edit resumes on the go with responsive touch-friendly controls and instant mobile PDF exports.
+                </p>
+                <ul className="space-y-2 text-xs text-slate-300 mb-6">
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Touch-optimized mobile dual-view switcher</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Android 1-click Install & iOS Share-to-Home Screen</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Zero app store downloads needed (Instant PWA)</span>
+                  </li>
+                </ul>
+              </div>
+
+              {onPromptInstall && (
+                <button
+                  type="button"
+                  onClick={onPromptInstall}
+                  className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
+                >
+                  <DownloadCloud className="w-4 h-4" /> Install Mobile App
+                </button>
+              )}
             </div>
           </div>
         </div>

@@ -91,7 +91,12 @@ export type TemplateId =
   | 'tech-lead'
   | 'startup-founder'
   | 'modern-sidebar'
-  | 'minimalist-bold';
+  | 'minimalist-bold'
+  | 'federal-usajobs'
+  | 'cybersecurity-infosec'
+  | 'data-ai-scientist'
+  | 'entry-internship'
+  | 'executive-board';
 
 export type FontFamily = 
   | 'inter' 
