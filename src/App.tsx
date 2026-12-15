@@ -252,28 +252,25 @@ export const App: React.FC = () => {
     return 'bg-rose-500/20 text-rose-400 border-rose-500/40 hover:bg-rose-500/30';
   };
 
-  // If user is on the Landing view:
-  if (currentView === 'landing') {
-    return (
-      <LandingPage
-        onStartBuilding={() => setCurrentView('studio')}
-        onSelectTemplate={(templateId) => {
-          setResumeData(prev => ({
-            ...prev,
-            customization: { ...prev.customization, template: templateId }
-          }));
-          setCurrentView('studio');
-        }}
-        onSelectProfile={(profileId) => loadSampleProfile(profileId)}
-        onPromptInstall={pwa.promptInstall}
-        canInstallNatively={pwa.canInstallNatively}
-        isInstalled={pwa.isInstalled}
-      />
-    );
-  }
-
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans print:bg-white print:p-0 print:m-0">
+    <>
+      {currentView === 'landing' ? (
+        <LandingPage
+          onStartBuilding={() => setCurrentView('studio')}
+          onSelectTemplate={(templateId) => {
+            setResumeData(prev => ({
+              ...prev,
+              customization: { ...prev.customization, template: templateId }
+            }));
+            setCurrentView('studio');
+          }}
+          onSelectProfile={(profileId) => loadSampleProfile(profileId)}
+          onPromptInstall={pwa.promptInstall}
+          canInstallNatively={pwa.canInstallNatively}
+          isInstalled={pwa.isInstalled}
+        />
+      ) : (
+        <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans print:bg-white print:p-0 print:m-0">
       {/* Top Navbar */}
       <nav className="no-print bg-slate-900 border-b border-slate-800 px-4 py-2.5 flex items-center justify-between sticky top-0 z-40 backdrop-blur-md">
         {/* Brand / Logo + View Switcher */}
@@ -613,13 +610,15 @@ export const App: React.FC = () => {
         onJobDescriptionChange={setJobDescription}
       />
 
-      <ExportModal
-        isOpen={isExportModalOpen}
-        onClose={() => setIsExportModalOpen(false)}
-        data={resumeData}
-        onImportData={(imported) => setResumeData(imported)}
-        onPrint={handlePrint}
-      />
+        <ExportModal
+          isOpen={isExportModalOpen}
+          onClose={() => setIsExportModalOpen(false)}
+          data={resumeData}
+          onImportData={(imported) => setResumeData(imported)}
+          onPrint={handlePrint}
+        />
+      </div>
+      )}
 
       <InstallAppModal
         isOpen={pwa.isModalOpen}
@@ -628,7 +627,7 @@ export const App: React.FC = () => {
         canInstallNatively={pwa.canInstallNatively}
         isInstalled={pwa.isInstalled}
       />
-    </div>
+    </>
   );
 };
 

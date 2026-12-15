@@ -33,7 +33,10 @@ export const InstallAppModal: React.FC<Props> = ({
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn"
+      onClick={onClose}
+    >
       <div 
         className="w-full max-w-lg bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
@@ -54,6 +57,7 @@ export const InstallAppModal: React.FC<Props> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close install modal"
             className="p-1 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-700 transition"
           >
             <X className="w-5 h-5" />
@@ -123,14 +127,14 @@ export const InstallAppModal: React.FC<Props> = ({
               </ol>
             </div>
           ) : (
-            /* Standard Browser Guidance */
+            /* Standard Browser Guidance (Desktop & Android) */
             <div className="p-4 rounded-xl bg-slate-800/90 border border-slate-700 space-y-2.5 text-xs text-slate-300">
               <div className="font-bold text-slate-100 flex items-center gap-1.5 text-sky-400">
-                <Laptop className="w-4 h-4" /> How to install on Desktop (Windows / Mac / Linux):
+                <Laptop className="w-4 h-4" /> How to install on Desktop or Android:
               </div>
               <ul className="list-disc list-inside space-y-1.5 text-slate-400 text-[11.5px]">
-                <li>Look for the <strong>Install App icon (⊕ or 💻)</strong> on the right side of your browser URL bar.</li>
-                <li>Or open your browser menu (<strong>⋮</strong> or <strong>⋯</strong>) → select <strong>"Install ResumeForge..."</strong>.</li>
+                <li><strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install App icon (⊕ or 💻)</strong> on the right side of the browser address bar, or open menu (<strong>⋮</strong> / <strong>⋯</strong>) → <strong>Apps / Install ResumeForge...</strong></li>
+                <li><strong>Android (Chrome):</strong> Tap the browser menu (<strong>⋮</strong>) → <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
               </ul>
             </div>
           )}

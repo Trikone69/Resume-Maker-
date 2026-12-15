@@ -1,4 +1,4 @@
-const CACHE_NAME = 'resumeforge-v1.2';
+const CACHE_NAME = 'resumeforge-v1.3';
 
 const STATIC_ASSETS = [
   './',
@@ -58,7 +58,7 @@ self.addEventListener('fetch', (event) => {
       }).catch(() => {
         // If offline and request is HTML navigation, fallback to root
         if (event.request.headers.get('accept')?.includes('text/html')) {
-          return caches.match('./index.html') || caches.match('./');
+          return caches.match('./index.html').then((res) => res || caches.match('./'));
         }
       });
 
