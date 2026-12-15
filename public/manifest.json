@@ -1,13 +1,13 @@
 {
-  "name": "ResumeForge — ATS-Optimized Resume Builder",
-  "short_name": "ResumeForge",
-  "description": "Build 100% ATS-optimized resumes that beat applicant tracking systems and land interviews.",
+  "name": "AuraCV — ATS-Optimized Resume Studio",
+  "short_name": "AuraCV",
+  "description": "Build 100% ATS-optimized resumes with pure black dark-mode studio, 20 templates, and zero-border vector PDFs.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#0284c7",
-  "background_color": "#020617",
+  "theme_color": "#000000",
+  "background_color": "#000000",
   "lang": "en",
   "dir": "ltr",
   "categories": [
@@ -51,7 +51,7 @@
     {
       "name": "Build Resume",
       "url": "./",
-      "description": "Open ResumeForge Studio and start building your ATS resume"
+      "description": "Open AuraCV Studio and start building your ATS resume"
     }
   ]
 }

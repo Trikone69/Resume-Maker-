@@ -1,6 +1,6 @@
 {
-  "appId": "com.trikone.resumeforge",
-  "appName": "ResumeForge",
+  "appId": "com.trikone.auracv",
+  "appName": "AuraCV",
   "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {

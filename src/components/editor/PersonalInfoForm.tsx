@@ -36,7 +36,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
             value={info.fullName}
             onChange={(e) => updateField('fullName', e.target.value)}
             placeholder="e.g. Alex Vance"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
+            className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
           />
         </div>
 
@@ -50,7 +50,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
             value={info.jobTitle}
             onChange={(e) => updateField('jobTitle', e.target.value)}
             placeholder="e.g. Senior Full Stack Engineer"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
+            className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
           />
         </div>
 
@@ -64,7 +64,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
             value={info.email}
             onChange={(e) => updateField('email', e.target.value)}
             placeholder="e.g. alex.vance@example.com"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
+            className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
           />
         </div>
 
@@ -78,7 +78,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
             value={info.phone}
             onChange={(e) => updateField('phone', e.target.value)}
             placeholder="e.g. +1 (555) 234-5678"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
+            className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
           />
         </div>
 
@@ -92,7 +92,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
             value={info.location}
             onChange={(e) => updateField('location', e.target.value)}
             placeholder="e.g. San Francisco, CA"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
+            className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
           />
         </div>
 
@@ -106,7 +106,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
             value={info.linkedin}
             onChange={(e) => updateField('linkedin', e.target.value)}
             placeholder="e.g. https://linkedin.com/in/alexvance"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
+            className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
           />
         </div>
 
@@ -120,7 +120,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
             value={info.github}
             onChange={(e) => updateField('github', e.target.value)}
             placeholder="e.g. https://github.com/alexvance"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
+            className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
           />
         </div>
 
@@ -134,13 +134,13 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
             value={info.website}
             onChange={(e) => updateField('website', e.target.value)}
             placeholder="e.g. https://alexvance.dev"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
+            className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
           />
         </div>
       </div>
 
       {/* Professional Summary */}
-      <div className="pt-2 border-t border-slate-800">
+      <div className="pt-2 border-t border-zinc-800">
         <div className="flex items-center justify-between mb-1.5">
           <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
             <FileText className="w-3.5 h-3.5 text-sky-400" /> Professional Summary
@@ -168,7 +168,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
                 key={idx}
                 type="button"
                 onClick={() => updateField('summary', tmpl.replace('[Job Title]', info.jobTitle || 'Professional'))}
-                className="w-full text-left text-xs p-2 rounded bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 border border-slate-700 transition"
+                className="w-full text-left text-xs p-2 rounded bg-zinc-900/90 hover:bg-slate-700/90 text-slate-200 border border-zinc-800 transition"
               >
                 {tmpl}
               </button>
@@ -181,7 +181,7 @@ export const PersonalInfoForm: React.FC<Props> = ({ info, onChange }) => {
           value={info.summary}
           onChange={(e) => updateField('summary', e.target.value)}
           placeholder="Brief 2-4 sentence summary highlighting your years of experience, core technical strengths, and top quantifiable achievements..."
-          className="w-full bg-slate-800/90 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition leading-relaxed"
+          className="w-full bg-zinc-900/90 border border-zinc-800 rounded-lg p-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition leading-relaxed"
         />
         <p className="text-[11px] text-slate-400 mt-1">
           💡 ATS Tip: An ideal summary is 40–80 words. Avoid generic phrases like "hard worker" and focus on quantifiable achievements and key technical skills.

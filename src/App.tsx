@@ -15,6 +15,7 @@ import { ATSScoreModal } from './components/ats/ATSScoreModal';
 import { ExportModal } from './components/export/ExportModal';
 import { LandingPage } from './components/landing/LandingPage';
 import { InstallAppModal } from './components/common/InstallAppModal';
+import { BrandLogo } from './components/common/BrandLogo';
 import { usePWA } from './utils/usePWA';
 
 import {
@@ -270,28 +271,28 @@ export const App: React.FC = () => {
           isInstalled={pwa.isInstalled}
         />
       ) : (
-        <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans print:bg-white print:p-0 print:m-0">
+        <div className="min-h-screen flex flex-col bg-black text-zinc-100 font-sans print:bg-white print:p-0 print:m-0">
       {/* Top Navbar */}
-      <nav className="no-print bg-slate-900 border-b border-slate-800 px-4 py-2.5 flex items-center justify-between sticky top-0 z-40 backdrop-blur-md">
+      <nav className="no-print bg-black/95 border-b border-zinc-800/80 px-4 py-2.5 flex items-center justify-between sticky top-0 z-40 backdrop-blur-md">
         {/* Brand / Logo + View Switcher */}
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setCurrentView('landing')}
-            className="flex items-center gap-2 group text-left px-2 py-1 -ml-2 rounded-lg hover:bg-slate-800/80 transition"
+            className="flex items-center gap-2.5 group text-left px-2 py-1 -ml-2 rounded-lg hover:bg-zinc-900 transition"
             title="Return to Home Page & Template Showcase"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-900/30 group-hover:scale-105 transition">
-              <FileText className="w-5 h-5" />
-            </div>
+            <BrandLogo size="md" />
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-base tracking-tight text-white group-hover:text-sky-300 transition">ResumeForge</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hidden sm:inline-flex items-center gap-1">
+                <span className="font-black text-base tracking-tight text-white">
+                  Aura<span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-lime-400 bg-clip-text text-transparent">CV</span>
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/25 hidden sm:inline-flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" /> ATS 100%
                 </span>
               </div>
-              <p className="text-[11px] text-sky-400 font-medium hidden sm:flex items-center gap-1">
+              <p className="text-[11px] text-cyan-400 font-medium hidden sm:flex items-center gap-1">
                 <Home className="w-3 h-3 inline" /> ← Home & Templates
               </p>
             </div>
@@ -301,16 +302,16 @@ export const App: React.FC = () => {
         {/* Center / Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Sample Profiles Dropdown */}
-          <div className="hidden lg:flex items-center gap-1.5 bg-slate-800/80 border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-slate-400 font-medium">Job:</span>
+          <div className="hidden lg:flex items-center gap-1.5 bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs">
+            <Sparkles className="w-3.5 h-3.5 text-lime-400" />
+            <span className="text-zinc-400 font-medium">Job:</span>
             <select
               value={selectedProfileId}
               onChange={(e) => loadSampleProfile(e.target.value)}
-              className="bg-transparent text-slate-200 font-semibold focus:outline-none cursor-pointer max-w-[190px] truncate"
+              className="bg-transparent text-zinc-200 font-semibold focus:outline-none cursor-pointer max-w-[190px] truncate"
             >
               {SAMPLE_PROFILES.map(p => (
-                <option key={p.id} value={p.id} className="bg-slate-900 text-slate-200">
+                <option key={p.id} value={p.id} className="bg-black text-zinc-200">
                   {p.label}
                 </option>
               ))}
@@ -327,7 +328,7 @@ export const App: React.FC = () => {
             <ShieldCheck className="w-4 h-4" />
             <span>ATS: {atsResult.overallScore}%</span>
             {atsResult.jobMatchScore !== undefined && (
-              <span className="hidden md:inline text-[10px] bg-slate-900/60 px-1.5 py-0.5 rounded">
+              <span className="hidden md:inline text-[10px] bg-black/70 px-1.5 py-0.5 rounded">
                 JD Match: {atsResult.jobMatchScore}%
               </span>
             )}
@@ -337,7 +338,7 @@ export const App: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="p-2 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition"
+            className="p-2 text-zinc-400 hover:text-rose-400 hover:bg-zinc-900 rounded-lg transition"
             title="Start Blank Resume"
           >
             <RotateCcw className="w-4 h-4" />
@@ -348,10 +349,10 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={pwa.promptInstall}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 border border-sky-700/60 rounded-lg text-xs font-semibold transition"
-              title="Install ResumeForge as Desktop or Mobile App"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 bg-zinc-950 hover:bg-zinc-900 text-cyan-300 border border-zinc-800 rounded-lg text-xs font-semibold transition"
+              title="Install AuraCV as Desktop or Mobile App"
             >
-              <DownloadCloud className="w-3.5 h-3.5 text-sky-400" />
+              <DownloadCloud className="w-3.5 h-3.5 text-cyan-400" />
               <span className="hidden xl:inline">Install App</span>
             </button>
           )}
@@ -360,16 +361,16 @@ export const App: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsExportModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-semibold transition"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-lg text-xs font-semibold transition"
           >
-            <Download className="w-3.5 h-3.5 text-sky-400" />
+            <Download className="w-3.5 h-3.5 text-cyan-400" />
             <span className="hidden sm:inline">Export</span>
           </button>
 
           <button
             type="button"
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white rounded-lg text-xs font-bold shadow-md shadow-sky-900/30 transition"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-cyan-500 via-purple-500 to-fuchsia-500 hover:brightness-110 text-white rounded-lg text-xs font-bold shadow-[0_0_20px_rgba(168,85,247,0.3)] transition"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Download PDF</span>
@@ -378,13 +379,13 @@ export const App: React.FC = () => {
       </nav>
 
       {/* Mobile Toggle Bar */}
-      <div className="no-print lg:hidden bg-slate-900/90 border-b border-slate-800 px-4 py-2 flex items-center justify-between">
-        <div className="flex rounded-lg bg-slate-800 p-1 w-full border border-slate-700">
+      <div className="no-print lg:hidden bg-black border-b border-zinc-800 px-4 py-2 flex items-center justify-between">
+        <div className="flex rounded-lg bg-zinc-950 p-1 w-full border border-zinc-800">
           <button
             type="button"
             onClick={() => setMobileView('editor')}
             className={`flex-1 py-1.5 text-xs font-semibold rounded-md flex items-center justify-center gap-1.5 transition ${
-              mobileView === 'editor' ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
+              mobileView === 'editor' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <Edit3 className="w-3.5 h-3.5" /> Form Editor
@@ -393,7 +394,7 @@ export const App: React.FC = () => {
             type="button"
             onClick={() => setMobileView('preview')}
             className={`flex-1 py-1.5 text-xs font-semibold rounded-md flex items-center justify-center gap-1.5 transition ${
-              mobileView === 'preview' ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
+              mobileView === 'preview' ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <Eye className="w-3.5 h-3.5" /> Live Resume
@@ -405,12 +406,12 @@ export const App: React.FC = () => {
       <main className="flex-1 flex overflow-hidden print:overflow-visible print:bg-white print:p-0 print:m-0 print:block">
         {/* LEFT PANE: Editor Panel */}
         <section 
-          className={`no-print w-full lg:w-[48%] xl:w-[43%] border-r border-slate-800 flex flex-col bg-slate-900/60 overflow-hidden ${
+          className={`no-print w-full lg:w-[48%] xl:w-[43%] border-r border-zinc-800 flex flex-col bg-black overflow-hidden ${
             mobileView === 'preview' ? 'hidden lg:flex' : 'flex'
           }`}
         >
           {/* Editor Category Tabs */}
-          <div className="flex border-b border-slate-800 bg-slate-900/90 overflow-x-auto scrollbar-none px-2 shrink-0">
+          <div className="flex border-b border-zinc-800 bg-zinc-950 overflow-x-auto scrollbar-none px-2 shrink-0">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -420,8 +421,8 @@ export const App: React.FC = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-1.5 px-3 py-3 text-xs font-semibold whitespace-nowrap border-b-2 transition ${
                     isActive
-                      ? 'border-sky-500 text-sky-400 bg-slate-800/50'
-                      : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/30'
+                      ? 'border-cyan-400 text-cyan-300 bg-zinc-900/70'
+                      : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/40'
                   }`}
                 >
                   {tab.icon}
@@ -491,17 +492,17 @@ export const App: React.FC = () => {
           </div>
 
           {/* Editor Footer Navigation */}
-          <div className="p-3 bg-slate-900 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400 shrink-0">
+          <div className="p-3 bg-zinc-950 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400 shrink-0">
             <button
               type="button"
               disabled={currentTabIndex === 0}
               onClick={() => setActiveTab(tabs[currentTabIndex - 1].id)}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:hover:bg-slate-800 text-slate-200 transition font-medium"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 disabled:opacity-30 disabled:hover:bg-zinc-900 text-zinc-200 transition font-medium"
             >
               <ChevronLeft className="w-3.5 h-3.5" /> Previous
             </button>
 
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-zinc-500">
               Auto-saved to browser storage
             </span>
 
@@ -509,7 +510,7 @@ export const App: React.FC = () => {
               type="button"
               disabled={currentTabIndex === tabs.length - 1}
               onClick={() => setActiveTab(tabs[currentTabIndex + 1].id)}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-30 disabled:hover:bg-sky-600 text-white transition font-medium"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-600 hover:brightness-110 disabled:opacity-30 text-white transition font-medium"
             >
               Next <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -519,12 +520,12 @@ export const App: React.FC = () => {
         {/* RIGHT PANE: Live Document Preview with Direct On-Page Editing */}
         <section 
           id="resume-preview-container"
-          className={`flex-1 flex flex-col bg-slate-950 overflow-hidden print:overflow-visible print:bg-white print:p-0 print:m-0 print:block ${
+          className={`flex-1 flex flex-col bg-black overflow-hidden print:overflow-visible print:bg-white print:p-0 print:m-0 print:block ${
             mobileView === 'editor' ? 'hidden lg:flex' : 'flex'
           }`}
         >
           {/* Preview Toolbar */}
-          <div className="no-print px-4 py-2 bg-slate-900/80 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs">
+          <div className="no-print px-4 py-2 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between flex-wrap gap-2 text-xs">
             {/* Direct Editing Indicator / Toggle */}
             <div className="flex items-center gap-2">
               <button
@@ -532,43 +533,43 @@ export const App: React.FC = () => {
                 onClick={() => setIsDirectEditingEnabled(!isDirectEditingEnabled)}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-semibold text-[11px] transition ${
                   isDirectEditingEnabled
-                    ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
-                    : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-slate-200'
+                    ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40'
+                    : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-200'
                 }`}
                 title="Click text anywhere on the resume to edit directly"
               >
-                <Edit3 className="w-3.5 h-3.5 text-sky-400" />
+                <Edit3 className="w-3.5 h-3.5 text-cyan-400" />
                 <span>{isDirectEditingEnabled ? 'Click-to-Type: ON' : 'Direct Edit: OFF'}</span>
               </button>
 
-              <span className="text-slate-600">|</span>
+              <span className="text-zinc-700">|</span>
 
-              <span className="text-slate-400">Template:</span>
-              <span className="font-bold text-sky-400 capitalize">
+              <span className="text-zinc-400">Template:</span>
+              <span className="font-bold text-cyan-400 capitalize">
                 {resumeData.customization.template.replace('-', ' ')}
               </span>
-              <span className="text-slate-400 uppercase font-mono text-[10px]">
+              <span className="text-zinc-500 uppercase font-mono text-[10px]">
                 ({resumeData.customization.paperSize})
               </span>
             </div>
 
             {/* Zoom Controls */}
-            <div className="flex items-center gap-1.5 bg-slate-800/80 border border-slate-700/80 rounded-lg px-2 py-1">
+            <div className="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1">
               <button
                 type="button"
                 onClick={() => setZoomScale(Math.max(0.5, zoomScale - 0.1))}
-                className="p-1 text-slate-400 hover:text-slate-200 transition"
+                className="p-1 text-zinc-400 hover:text-zinc-200 transition"
                 title="Zoom Out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[11px] font-mono text-slate-300 w-12 text-center">
+              <span className="text-[11px] font-mono text-zinc-300 w-12 text-center">
                 {Math.round(zoomScale * 100)}%
               </span>
               <button
                 type="button"
                 onClick={() => setZoomScale(Math.min(1.3, zoomScale + 0.1))}
-                className="p-1 text-slate-400 hover:text-slate-200 transition"
+                className="p-1 text-zinc-400 hover:text-zinc-200 transition"
                 title="Zoom In"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
@@ -576,7 +577,7 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setZoomScale(0.85)}
-                className="text-[10px] text-sky-400 hover:text-sky-300 ml-1 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 transition"
+                className="text-[10px] text-cyan-400 hover:text-cyan-300 ml-1 px-1.5 py-0.5 rounded bg-black border border-zinc-800 transition"
               >
                 Fit
               </button>
@@ -584,10 +585,10 @@ export const App: React.FC = () => {
           </div>
 
           {/* Interactive Document Viewport */}
-          <div className="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start bg-slate-950/80 relative print:overflow-visible print:bg-white print:p-0 print:m-0 print:block">
+          <div className="flex-1 overflow-auto p-4 sm:p-8 flex justify-center items-start bg-black relative print:overflow-visible print:bg-white print:p-0 print:m-0 print:block">
             {isDirectEditingEnabled && (
-              <div className="no-print absolute top-3 right-5 z-10 px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-[10.5px] text-slate-400 shadow-md pointer-events-none flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <div className="no-print absolute top-3 right-5 z-10 px-2.5 py-1 rounded-md bg-zinc-950/90 border border-zinc-800 text-[10.5px] text-zinc-400 shadow-md pointer-events-none flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse"></span>
                 Click anywhere on the resume to type & edit directly
               </div>
             )}

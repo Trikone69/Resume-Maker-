@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
 import { SAMPLE_PROFILES } from '../../data/sampleProfiles';
 import { TemplateId } from '../../types/resume';
+import { BrandLogo } from '../common/BrandLogo';
+import {
+  StickerAtsPass,
+  StickerMainCharacter,
+  StickerNoCapPdf,
+  StickerHiredBolt,
+  StickerY2KChromeStar,
+  StickerAuraStamp
+} from '../common/AestheticStickers';
 import {
   ShieldCheck,
   Sparkles,
@@ -326,16 +335,16 @@ export const LandingPage: React.FC<Props> = ({
       a: 'Most graphical tools (like Canva, Photoshop, or Word documents exported with multi-layer tables) output flattened canvas graphics or broken bounding boxes. Applicant Tracking Systems (Workday, Taleo, Greenhouse, Lever) cannot extract text streams from images or scrambled tables, resulting in an automatic 0% parsing score.'
     },
     {
-      q: 'How does ResumeForge ensure my PDF has zero black borders?',
+      q: 'How does AuraCV ensure my PDF has zero black borders?',
       a: 'We built a specialized vector print stylesheet and dedicated PDF renderer. All background layers and borders reset to clean, pristine white with standard page margins (10-12mm), completely eliminating the unwanted dark borders and margins common in other web tools.'
     },
     {
       q: 'Can I type and edit directly on the resume page?',
-      a: 'Yes! ResumeForge features direct Click-to-Type inline editing. Click on any name, title, date, or bullet point directly on the live document and start typing immediately. Changes auto-save to your browser instantly.'
+      a: 'Yes! AuraCV features direct Click-to-Type inline editing. Click on any name, title, date, or bullet point directly on the live document and start typing immediately. Changes auto-save to your browser instantly.'
     },
     {
       q: 'Is my data private? Do I need an account?',
-      a: 'ResumeForge is 100% client-side, free, and open source. No sign-up, no passwords, and no hidden subscriptions. Your resume data is saved securely in your browser local storage and never transmitted to third-party ad networks.'
+      a: 'AuraCV is 100% client-side, free, and open source. No sign-up, no passwords, and no hidden subscriptions. Your resume data is saved securely in your browser local storage and never transmitted to third-party ad networks.'
     },
     {
       q: 'Can I import and export my resume as JSON or plain text?',
@@ -344,38 +353,38 @@ export const LandingPage: React.FC<Props> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+    <div className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans selection:bg-fuchsia-500 selection:text-white overflow-x-hidden">
       {/* Top Navbar */}
-      <nav className="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-sky-900/40">
-            <FileText className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="font-extrabold text-lg tracking-tight text-white">ResumeForge</span>
-            <span className="text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 ml-2 hidden sm:inline-flex items-center gap-1">
+      <nav className="border-b border-zinc-800/80 bg-black/90 backdrop-blur-xl sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-3 group">
+          <BrandLogo size="md" />
+          <div className="flex items-center">
+            <span className="font-black text-lg tracking-tight text-white">
+              Aura<span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-lime-400 bg-clip-text text-transparent">CV</span>
+            </span>
+            <span className="text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/30 ml-2.5 hidden sm:inline-flex items-center gap-1">
               <ShieldCheck className="w-3 h-3" /> 100% ATS Ready
             </span>
           </div>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <a href="#templates" className="text-xs font-semibold text-slate-300 hover:text-white hidden md:block transition">
+          <a href="#templates" className="text-xs font-semibold text-zinc-300 hover:text-white hidden md:block transition">
             20 Templates
           </a>
-          <a href="#app-download" className="text-xs font-semibold text-sky-400 hover:text-sky-300 hidden sm:block transition">
+          <a href="#app-download" className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 hidden sm:block transition">
             Get App
           </a>
-          <a href="#jobs" className="text-xs font-semibold text-slate-300 hover:text-white hidden md:block transition">
+          <a href="#jobs" className="text-xs font-semibold text-zinc-300 hover:text-white hidden md:block transition">
             Job Presets
           </a>
-          <a href="#scanner-demo" className="text-xs font-semibold text-slate-300 hover:text-white hidden lg:block transition">
+          <a href="#scanner-demo" className="text-xs font-semibold text-zinc-300 hover:text-white hidden lg:block transition">
             Live Scanner
           </a>
-          <a href="#how-it-works" className="text-xs font-semibold text-slate-300 hover:text-white hidden md:block transition">
+          <a href="#how-it-works" className="text-xs font-semibold text-zinc-300 hover:text-white hidden md:block transition">
             ATS Science
           </a>
-          <a href="#faq" className="text-xs font-semibold text-slate-300 hover:text-white hidden lg:block transition">
+          <a href="#faq" className="text-xs font-semibold text-zinc-300 hover:text-white hidden lg:block transition">
             FAQ
           </a>
 
@@ -384,7 +393,7 @@ export const LandingPage: React.FC<Props> = ({
             <button
               type="button"
               onClick={onPromptInstall}
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700/80 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
+              className="px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-cyan-300 border border-zinc-700/80 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
               title="Install as native Desktop or Mobile App"
             >
               <DownloadCloud className="w-3.5 h-3.5" />
@@ -395,30 +404,48 @@ export const LandingPage: React.FC<Props> = ({
           <button
             type="button"
             onClick={onStartBuilding}
-            className="px-4 py-2 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 shadow-lg shadow-sky-900/30 transition hover:scale-105"
+            className="px-4 py-2 bg-gradient-to-r from-cyan-400 via-purple-500 to-fuchsia-500 hover:brightness-110 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 shadow-[0_0_24px_rgba(168,85,247,0.35)] transition hover:scale-105"
           >
-            Open Resume Studio <ArrowRight className="w-3.5 h-3.5" />
+            Open Studio <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </nav>
 
       {/* HERO SECTION */}
-      <section className="relative px-6 pt-16 pb-20 md:pt-24 md:pb-28 text-center max-w-5xl mx-auto flex flex-col items-center">
-        {/* Glow backdrop */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-gradient-to-r from-sky-500/15 via-indigo-500/15 to-emerald-500/15 rounded-full blur-3xl pointer-events-none -z-10" />
+      <section className="relative px-6 pt-16 pb-20 md:pt-24 md:pb-28 text-center max-w-6xl mx-auto flex flex-col items-center w-full">
+        {/* Subtle neon aura glow on pure black */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] bg-gradient-to-r from-cyan-500/15 via-fuchsia-500/15 to-lime-400/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-300 mb-6 shadow-sm">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span className="font-semibold text-white">New:</span>
-          <span>20 Curated ATS-Friendly Templates & Clean Borderless PDF Export</span>
+        {/* Floating Gen-Z Aesthetic Stickers (Desktop / Tablet) */}
+        <div className="hidden lg:block pointer-events-auto">
+          <div className="absolute top-12 left-4 xl:left-8 animate-float-slow cursor-default">
+            <StickerAtsPass className="-rotate-6" />
+          </div>
+          <div className="absolute top-28 right-4 xl:right-8 animate-float-reverse cursor-default">
+            <StickerMainCharacter className="rotate-6" />
+          </div>
+          <div className="absolute bottom-36 left-6 xl:left-12 animate-float-reverse cursor-default">
+            <StickerNoCapPdf className="-rotate-3" />
+          </div>
+          <div className="absolute bottom-32 right-8 xl:right-12 animate-float-slow cursor-default">
+            <StickerHiredBolt className="rotate-6" />
+          </div>
+          <StickerY2KChromeStar className="w-11 h-11 absolute top-14 right-28 opacity-90 -rotate-12" />
+          <StickerY2KChromeStar className="w-8 h-8 absolute bottom-44 left-32 opacity-80 rotate-12" />
+        </div>
+
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 text-lime-400" />
+          <span className="font-bold text-white">AuraCV Drop:</span>
+          <span>20 ATS Templates • Pure Black Studio • Borderless PDF</span>
         </div>
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-tight max-w-4xl">
-          Build <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-400 bg-clip-text text-transparent">ATS-Optimized Resumes</span> That Actually Get You Hired.
+          Build <span className="bg-gradient-to-r from-cyan-300 via-purple-400 to-lime-300 bg-clip-text text-transparent">Main-Character Resumes</span> That Beat Every ATS.
         </h1>
 
-        <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
-          Engineered for top enterprise hiring platforms (Workday, Taleo, Greenhouse, Lever). Real-time compliance scoring, live click-to-type inline editing, clean borderless vector PDF downloads, and pre-loaded industry presets.
+        <p className="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed font-normal">
+          Built for Workday, Taleo, Greenhouse & Lever without killing your vibe. Live click-to-type editing, real-time keyword scoring, and clean zero-border vector PDF exports.
         </p>
 
         {/* Action Buttons */}
@@ -426,41 +453,49 @@ export const LandingPage: React.FC<Props> = ({
           <button
             type="button"
             onClick={onStartBuilding}
-            className="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-xl shadow-sky-900/40 transition hover:scale-105"
+            className="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-cyan-400 via-purple-500 to-fuchsia-500 hover:brightness-110 text-white font-extrabold text-sm rounded-xl flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(168,85,247,0.4)] transition hover:scale-105"
           >
             Start Building Free <ArrowRight className="w-4 h-4" />
           </button>
 
           <a
             href="#templates"
-            className="w-full sm:w-auto px-6 py-3.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3.5 bg-zinc-950 hover:bg-zinc-900 text-zinc-200 border border-zinc-700 font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2"
           >
-            <Palette className="w-4 h-4 text-sky-400" /> Explore 20 ATS Templates
+            <Palette className="w-4 h-4 text-cyan-400" /> Explore 20 ATS Templates
           </a>
         </div>
 
+        {/* Mobile / Tablet Compact Aesthetic Stickers Strip */}
+        <div className="mt-8 flex lg:hidden flex-wrap justify-center items-center gap-2.5">
+          <StickerAtsPass className="-rotate-2" />
+          <StickerMainCharacter className="rotate-2" />
+          <StickerNoCapPdf className="-rotate-1" />
+          <StickerHiredBolt className="rotate-2" />
+        </div>
+
         {/* Feature Highlights Pills */}
-        <div className="mt-10 flex flex-wrap justify-center items-center gap-3 text-xs text-slate-300">
-          <span className="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5 text-emerald-400" /> True Vector PDF (Zero Black Border)
+        <div className="mt-8 flex flex-wrap justify-center items-center gap-3 text-xs text-zinc-300">
+          <span className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center gap-1.5">
+            <Check className="w-3.5 h-3.5 text-lime-400" /> True Vector PDF (Zero Black Border)
           </span>
-          <span className="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center gap-1.5">
-            <Edit3 className="w-3.5 h-3.5 text-sky-400" /> Direct Click-to-Type Live Editing
+          <span className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center gap-1.5">
+            <Edit3 className="w-3.5 h-3.5 text-cyan-400" /> Direct Click-to-Type Live Editing
           </span>
-          <span className="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> 100% Client-Side & Private
+          <span className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-purple-400" /> 100% Client-Side & Private
           </span>
-          <span className="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center gap-1.5">
+          <span className="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-amber-400" /> Instant Job Description Scanner
           </span>
         </div>
 
         {/* Trust Badges */}
-        <div className="mt-14 pt-8 border-t border-slate-800/80 w-full flex flex-col items-center">
-          <span className="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-4">
+        <div className="mt-14 pt-8 border-t border-zinc-800/80 w-full flex flex-col items-center">
+          <span className="text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-4">
             Tested & 100% Parseable Across Top Enterprise ATS Platforms
           </span>
-          <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10 text-slate-400 font-bold text-sm tracking-wide opacity-80">
+          <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10 text-zinc-400 font-bold text-sm tracking-wide opacity-85">
             <span>Workday</span>
             <span>Greenhouse</span>
             <span>Taleo / Oracle</span>
@@ -473,28 +508,29 @@ export const LandingPage: React.FC<Props> = ({
       </section>
 
       {/* TEMPLATES SHOWCASE SECTION */}
-      <section id="templates" className="px-4 sm:px-6 py-16 bg-slate-900/50 border-t border-slate-800">
+      <section id="templates" className="px-4 sm:px-6 py-16 bg-black border-t border-zinc-800/80">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
                   Curated Resume Gallery
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
                   20 ATS-Optimized Designs
                 </span>
+                <StickerAuraStamp label="20 AESTHETIC DROPS" className="rotate-2 scale-90" />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">
                 Choose Your Template & Start Editing
               </h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
+              <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-xl">
                 Every template is structured with semantic HTML headings, readable typography, and strict linear reading orders so automated bots never skip your achievements.
               </p>
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 self-start">
+            <div className="flex flex-wrap gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800 self-start">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -502,8 +538,8 @@ export const LandingPage: React.FC<Props> = ({
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
                     selectedCategory === cat
-                      ? 'bg-sky-600 text-white shadow'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow'
+                      : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
                   {cat}
@@ -517,7 +553,7 @@ export const LandingPage: React.FC<Props> = ({
             {filteredTemplates.map((tmpl) => (
               <div
                 key={tmpl.id}
-                className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 flex flex-col justify-between hover:border-sky-500/60 hover:shadow-xl hover:shadow-sky-950/40 transition group relative overflow-hidden"
+                className="bg-zinc-950 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between hover:border-cyan-400/60 hover:shadow-[0_0_24px_rgba(34,211,238,0.12)] transition group relative overflow-hidden"
               >
                 {/* Visual Accent Top Bar */}
                 <div
@@ -527,32 +563,32 @@ export const LandingPage: React.FC<Props> = ({
 
                 <div>
                   <div className="flex items-center justify-between mb-2 mt-1">
-                    <span className="font-bold text-base text-slate-100 group-hover:text-sky-300 transition">
+                    <span className="font-bold text-base text-zinc-100 group-hover:text-cyan-300 transition">
                       {tmpl.name}
                     </span>
-                    <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/25">
                       {tmpl.score}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700/80">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-black text-zinc-400 border border-zinc-800">
                       {tmpl.cat}
                     </span>
-                    <span className="text-[10px] font-semibold text-sky-400">
+                    <span className="text-[10px] font-semibold text-cyan-400">
                       {tmpl.badge}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                  <p className="text-xs text-zinc-400 leading-relaxed mb-4">
                     {tmpl.desc}
                   </p>
 
                   {/* Template Key Highlights */}
                   <div className="space-y-1 mb-5">
                     {tmpl.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                        <Check className="w-3 h-3 text-emerald-400 shrink-0" />
+                      <div key={fIdx} className="text-[11px] text-zinc-400 flex items-center gap-1.5">
+                        <Check className="w-3 h-3 text-lime-400 shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -562,7 +598,7 @@ export const LandingPage: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={() => onSelectTemplate(tmpl.id)}
-                  className="w-full py-2.5 bg-slate-700/80 hover:bg-sky-600 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition group-hover:bg-sky-600 shadow-sm"
+                  className="w-full py-2.5 bg-zinc-900 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-purple-600 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition border border-zinc-800 group-hover:border-cyan-400/50 shadow-sm"
                 >
                   Use This Template <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -573,28 +609,28 @@ export const LandingPage: React.FC<Props> = ({
       </section>
 
       {/* INTERACTIVE ATS SCANNER DEMO SECTION */}
-      <section id="scanner-demo" className="px-4 sm:px-6 py-16 border-t border-slate-800 bg-slate-950">
+      <section id="scanner-demo" className="px-4 sm:px-6 py-16 border-t border-zinc-800/80 bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
               Interactive ATS Algorithm Demo
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
               See How ATS Scanners Parse Your Resume
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-zinc-400 mt-1">
               Select a target role below to preview how our real-time keyword matching algorithm benchmarks candidate profiles.
             </p>
 
             {/* Role Switcher */}
-            <div className="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800 mt-5">
+            <div className="inline-flex rounded-xl bg-zinc-950 p-1 border border-zinc-800 mt-5">
               {(['software', 'product', 'finance'] as const).map((r) => (
                 <button
                   key={r}
                   type="button"
                   onClick={() => setDemoRole(r)}
                   className={`px-4 py-1.5 text-xs font-semibold rounded-lg capitalize transition ${
-                    demoRole === r ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
+                    demoRole === r ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow' : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
                   {r === 'software' ? 'Software Engineer' : r === 'product' ? 'Product Manager' : 'Financial Analyst'}
@@ -604,25 +640,25 @@ export const LandingPage: React.FC<Props> = ({
           </div>
 
           {/* Interactive Card */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl max-w-3xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div className="p-6 sm:p-8 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-2xl max-w-3xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-800">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Target Benchmark</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Target Benchmark</span>
                 <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">{currentDemo.title}</h3>
               </div>
               <div className="flex items-center gap-2">
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Simulated Match</span>
-                  <span className="text-2xl font-black text-emerald-400">{currentDemo.score}%</span>
+                  <span className="text-[10px] text-zinc-400 block font-semibold">Simulated Match</span>
+                  <span className="text-2xl font-black text-lime-400">{currentDemo.score}%</span>
                 </div>
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <div className="w-12 h-12 rounded-xl bg-lime-400/15 border border-lime-400/30 flex items-center justify-center text-lime-400">
                   <ShieldCheck className="w-7 h-7" />
                 </div>
               </div>
             </div>
 
             <div className="mt-5 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 block">
                 Extracted Keyword Tokens:
               </span>
               <div className="flex flex-wrap gap-2">
@@ -631,26 +667,26 @@ export const LandingPage: React.FC<Props> = ({
                     key={idx}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 border ${
                       kw.match
-                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                        ? 'bg-lime-400/15 text-lime-300 border-lime-400/30'
                         : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
                     }`}
                   >
-                    {kw.match ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <span className="text-rose-400 font-bold">!</span>}
+                    {kw.match ? <Check className="w-3.5 h-3.5 text-lime-400" /> : <span className="text-rose-400 font-bold">!</span>}
                     {kw.word}
                   </span>
                 ))}
               </div>
 
-              <p className="text-xs text-slate-400 pt-2 italic">
+              <p className="text-xs text-zinc-400 pt-2 italic">
                 Analysis: {currentDemo.critique}
               </p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-800 flex justify-end">
+            <div className="mt-6 pt-4 border-t border-zinc-800 flex justify-end">
               <button
                 type="button"
                 onClick={onStartBuilding}
-                className="px-5 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
+                className="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-purple-600 hover:brightness-110 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
               >
                 Scan My Own Resume & Job Listing <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -660,16 +696,16 @@ export const LandingPage: React.FC<Props> = ({
       </section>
 
       {/* JOB PROFILES SECTION */}
-      <section id="jobs" className="px-4 sm:px-6 py-16 border-t border-slate-800 bg-slate-900/30">
+      <section id="jobs" className="px-4 sm:px-6 py-16 border-t border-zinc-800/80 bg-black">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
               Pre-Loaded Industry Presets
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
               Select Your Role to Get Started Instantly
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-zinc-400 mt-1">
               Each profile includes real-world, high-impact quantifiable bullet points, industry-specific skills, and certifications.
             </p>
           </div>
@@ -678,16 +714,16 @@ export const LandingPage: React.FC<Props> = ({
             {SAMPLE_PROFILES.map((profile) => (
               <div
                 key={profile.id}
-                className="p-4 bg-slate-900/90 border border-slate-800 rounded-xl hover:border-slate-700 transition flex flex-col justify-between"
+                className="p-4 bg-zinc-950 border border-zinc-800 rounded-xl hover:border-zinc-700 transition flex flex-col justify-between"
               >
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-1">
                     {profile.category}
                   </div>
-                  <div className="font-bold text-sm text-slate-100 mb-1">
+                  <div className="font-bold text-sm text-zinc-100 mb-1">
                     {profile.label}
                   </div>
-                  <div className="text-[11px] text-slate-400 line-clamp-2 mb-3">
+                  <div className="text-[11px] text-zinc-400 line-clamp-2 mb-3">
                     {profile.data.personalInfo.summary}
                   </div>
                 </div>
@@ -695,7 +731,7 @@ export const LandingPage: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={() => onSelectProfile(profile.id)}
-                  className="w-full py-1.5 bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white font-medium text-xs rounded-lg transition text-center"
+                  className="w-full py-1.5 bg-zinc-900 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-purple-600 text-zinc-200 hover:text-white border border-zinc-800 font-medium text-xs rounded-lg transition text-center"
                 >
                   Load & Customize
                 </button>
@@ -706,10 +742,10 @@ export const LandingPage: React.FC<Props> = ({
       </section>
 
       {/* HOW ATS WORKS COMPARISON */}
-      <section id="how-it-works" className="px-4 sm:px-6 py-16 bg-slate-900/40 border-t border-slate-800">
+      <section id="how-it-works" className="px-4 sm:px-6 py-16 bg-black border-t border-zinc-800/80">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
               The Science Behind Parseability
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
@@ -719,7 +755,7 @@ export const LandingPage: React.FC<Props> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* The Bad Way */}
-            <div className="p-6 rounded-2xl bg-rose-950/20 border border-rose-900/50 space-y-4">
+            <div className="p-6 rounded-2xl bg-zinc-950 border border-rose-900/60 space-y-4">
               <div className="flex items-center gap-2 text-rose-400 font-bold text-sm uppercase tracking-wider">
                 <XCircle className="w-5 h-5" /> What Breaks Applicant Tracking Systems
               </div>
@@ -743,26 +779,26 @@ export const LandingPage: React.FC<Props> = ({
               </ul>
             </div>
 
-            {/* The ResumeForge Solution */}
-            <div className="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-900/50 space-y-4">
-              <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm uppercase tracking-wider">
-                <CheckCircle2 className="w-5 h-5" /> How ResumeForge Guarantees 95%+ Scores
+            {/* The AuraCV Solution */}
+            <div className="p-6 rounded-2xl bg-zinc-950 border border-lime-500/40 space-y-4">
+              <div className="flex items-center gap-2 text-lime-400 font-bold text-sm uppercase tracking-wider">
+                <CheckCircle2 className="w-5 h-5" /> How AuraCV Guarantees 95%+ Scores
               </div>
-              <ul className="space-y-3 text-xs text-emerald-200/90">
+              <ul className="space-y-3 text-xs text-zinc-200">
                 <li className="flex items-start gap-2">
-                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span className="text-lime-400 font-bold">✓</span>
                   <span><strong>True Vector Text PDF:</strong> Outputs selectable, vector-rendered fonts with pure text streams and zero dark border artifacts.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span className="text-lime-400 font-bold">✓</span>
                   <span><strong>Standard Industry Hierarchy:</strong> Strict semantic HTML (`h1`, `h2`, `ul`, `li`) mapped to recruiter taxonomy expectations.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span className="text-lime-400 font-bold">✓</span>
                   <span><strong>Direct On-Page Editing:</strong> Click anywhere on the resume to type and edit live, with real-time score updates.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span className="text-lime-400 font-bold">✓</span>
                   <span><strong>Job Description Matcher:</strong> Paste any job listing to see exact matched vs missing technical keywords.</span>
                 </li>
               </ul>
@@ -772,47 +808,50 @@ export const LandingPage: React.FC<Props> = ({
       </section>
 
       {/* DESKTOP & MOBILE APP SECTION */}
-      <section id="app-download" className="px-4 sm:px-6 py-16 border-t border-slate-800 bg-gradient-to-b from-slate-900/60 to-slate-950">
+      <section id="app-download" className="px-4 sm:px-6 py-16 border-t border-zinc-800/80 bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
-              Desktop & Mobile App Experience
-            </span>
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                Desktop & Mobile App Experience
+              </span>
+              <StickerAuraStamp label="INSTALL AS APP" className="-rotate-2 scale-90" />
+            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Install ResumeForge as a Standalone App
+              Install AuraCV as a Standalone App
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2">
-              Run ResumeForge directly on Windows, macOS, Android, and iOS. Enjoy offline access, instant 1-click launching from your desktop or home screen, and zero browser tab distractions.
+            <p className="text-xs sm:text-sm text-zinc-400 mt-2">
+              Run AuraCV directly on Windows, macOS, Android, and iOS. Enjoy offline access, instant 1-click launching from your desktop or home screen, and zero browser tab distractions.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Desktop Card */}
-            <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col justify-between">
+            <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
                     <Laptop className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
                     Windows • macOS • Linux
                   </span>
                 </div>
                 <h3 className="text-base font-bold text-white mb-1.5">Desktop Application</h3>
-                <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                  Install directly from Chrome or Edge into your Windows Start Menu, Taskbar, or Mac Dock. Runs in its own dedicated, clean window without browser URL bars.
+                <p className="text-xs text-zinc-400 leading-relaxed mb-4">
+                  Install directly from Chrome or Edge into your Windows Start Menu, Taskbar, or Mac Dock. Runs in its own dedicated, pure-black window without browser URL bars.
                 </p>
-                <ul className="space-y-2 text-xs text-slate-300 mb-6">
+                <ul className="space-y-2 text-xs text-zinc-300 mb-6">
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-lime-400" />
                     <span>Instant launch from Windows Taskbar & Desktop</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-lime-400" />
                     <span>Full offline caching & local auto-saving</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-lime-400" />
                     <span>Direct True Vector PDF printing</span>
                   </li>
                 </ul>
@@ -822,7 +861,7 @@ export const LandingPage: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={onPromptInstall}
-                  className="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
+                  className="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
                 >
                   <DownloadCloud className="w-4 h-4" /> Install Desktop App
                 </button>
@@ -830,31 +869,31 @@ export const LandingPage: React.FC<Props> = ({
             </div>
 
             {/* Mobile Card */}
-            <div className="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col justify-between">
+            <div className="p-6 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                  <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
                     <Smartphone className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">
                     Android • iPhone • iPad
                   </span>
                 </div>
                 <h3 className="text-base font-bold text-white mb-1.5">Mobile Application</h3>
-                <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                <p className="text-xs text-zinc-400 leading-relaxed mb-4">
                   Install directly onto your phone's home screen. Edit resumes on the go with responsive touch-friendly controls and instant mobile PDF exports.
                 </p>
-                <ul className="space-y-2 text-xs text-slate-300 mb-6">
+                <ul className="space-y-2 text-xs text-zinc-300 mb-6">
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-lime-400" />
                     <span>Touch-optimized mobile dual-view switcher</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-lime-400" />
                     <span>Android 1-click Install & iOS Share-to-Home Screen</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-lime-400" />
                     <span>Zero app store downloads needed (Instant PWA)</span>
                   </li>
                 </ul>
@@ -864,7 +903,7 @@ export const LandingPage: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={onPromptInstall}
-                  className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
+                  className="w-full py-2.5 bg-gradient-to-r from-purple-500 to-fuchsia-600 hover:brightness-110 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
                 >
                   <DownloadCloud className="w-4 h-4" /> Install Mobile App
                 </button>
@@ -875,10 +914,10 @@ export const LandingPage: React.FC<Props> = ({
       </section>
 
       {/* FAQ SECTION */}
-      <section id="faq" className="px-4 sm:px-6 py-16 border-t border-slate-800 bg-slate-950">
+      <section id="faq" className="px-4 sm:px-6 py-16 border-t border-zinc-800/80 bg-black">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
               Got Questions?
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
@@ -892,18 +931,18 @@ export const LandingPage: React.FC<Props> = ({
               return (
                 <div
                   key={idx}
-                  className="rounded-xl border border-slate-800 bg-slate-900/80 overflow-hidden transition"
+                  className="rounded-xl border border-zinc-800 bg-zinc-950 overflow-hidden transition"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full p-4 text-left flex items-center justify-between text-sm font-bold text-slate-200 hover:text-white"
+                    className="w-full p-4 text-left flex items-center justify-between text-sm font-bold text-zinc-200 hover:text-white"
                   >
                     <span>{faq.q}</span>
-                    <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-sky-400' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-zinc-400 transition-transform ${isOpen ? 'rotate-180 text-cyan-400' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-4 text-xs text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+                    <div className="px-4 pb-4 text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
                       {faq.a}
                     </div>
                   )}
@@ -915,32 +954,36 @@ export const LandingPage: React.FC<Props> = ({
       </section>
 
       {/* FINAL CALL TO ACTION */}
-      <section className="px-6 py-16 text-center border-t border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950">
-        <div className="max-w-2xl mx-auto space-y-4">
+      <section className="px-6 py-16 text-center border-t border-zinc-800/80 bg-black relative overflow-hidden">
+        <div className="max-w-2xl mx-auto space-y-4 relative z-10">
+          <div className="flex justify-center">
+            <StickerMainCharacter className="-rotate-2 scale-90" />
+          </div>
           <h2 className="text-3xl font-extrabold text-white">
             Ready to Beat the ATS and Land Interviews?
           </h2>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-zinc-400">
             No signup required. No paywalls. Everything is auto-saved directly in your browser.
           </p>
           <div className="pt-2">
             <button
               type="button"
               onClick={onStartBuilding}
-              className="px-8 py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm rounded-xl inline-flex items-center gap-2 shadow-xl shadow-sky-900/40 transition hover:scale-105"
+              className="px-8 py-3.5 bg-gradient-to-r from-cyan-400 via-purple-500 to-fuchsia-500 hover:brightness-110 text-white font-extrabold text-sm rounded-xl inline-flex items-center gap-2 shadow-[0_0_30px_rgba(168,85,247,0.35)] transition hover:scale-105"
             >
-              Open Resume Studio Now <ArrowRight className="w-4 h-4" />
+              Open AuraCV Studio Now <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-6 px-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3 max-w-6xl mx-auto w-full">
-        <div>
-          ResumeForge — Free & Open Source ATS Resume Builder. Tested on Workday, Taleo, Greenhouse, and Lever.
+      <footer className="border-t border-zinc-800/80 py-6 px-6 text-center text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-3 max-w-6xl mx-auto w-full bg-black">
+        <div className="flex items-center gap-2">
+          <BrandLogo size="sm" />
+          <span>AuraCV — Free & Open Source ATS Resume Studio. Tested on Workday, Taleo, Greenhouse & Lever.</span>
         </div>
-        <div className="flex items-center gap-4 text-slate-400">
+        <div className="flex items-center gap-4 text-zinc-400">
           <a href="#templates" className="hover:text-white transition">Templates</a>
           <a href="#jobs" className="hover:text-white transition">Presets</a>
           <a href="https://github.com/Trikone69/Resume-Maker-" target="_blank" rel="noreferrer" className="hover:text-white transition flex items-center gap-1">

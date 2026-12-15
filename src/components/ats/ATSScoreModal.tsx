@@ -47,11 +47,11 @@ export const ATSScoreModal: React.FC<Props> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
       <div 
-        className="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-3xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-800/90 border-b border-slate-700/80 flex items-center justify-between">
+        <div className="px-6 py-4 bg-zinc-900/90 border-b border-zinc-800/80 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400">
               <ShieldCheck className="w-5 h-5" />
@@ -75,7 +75,7 @@ export const ATSScoreModal: React.FC<Props> = ({
         </div>
 
         {/* Score Banner */}
-        <div className="px-6 py-5 bg-gradient-to-r from-slate-900 via-slate-800/60 to-slate-900 border-b border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="px-6 py-5 bg-gradient-to-r from-slate-900 via-slate-800/60 to-slate-900 border-b border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-5">
             <div className={`w-20 h-20 rounded-2xl border-2 flex flex-col items-center justify-center font-extrabold ${getScoreColor(atsResult.overallScore)} shadow-lg`}>
               <span className="text-3xl leading-none">{atsResult.overallScore}</span>
@@ -105,7 +105,7 @@ export const ATSScoreModal: React.FC<Props> = ({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex border-b border-slate-800 bg-slate-900/60 px-6">
+        <div className="flex border-b border-zinc-800 bg-zinc-950/60 px-6">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
@@ -129,7 +129,7 @@ export const ATSScoreModal: React.FC<Props> = ({
             <Target className="w-3.5 h-3.5 text-amber-400" />
             Job Description Matcher
             {atsResult.jobMatchScore !== undefined && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-amber-300">
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-zinc-900 text-amber-300">
                 {atsResult.jobMatchScore}%
               </span>
             )}
@@ -157,7 +157,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                   Scoring Criteria Breakdown
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                  <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-slate-300 font-medium">Contact Details</span>
                       <span className="font-bold text-sky-400">{atsResult.contactScore} / 20</span>
@@ -167,7 +167,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                  <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-slate-300 font-medium">Section Structure</span>
                       <span className="font-bold text-sky-400">{atsResult.structureScore} / 20</span>
@@ -177,7 +177,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                  <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-slate-300 font-medium">Metrics & Impact</span>
                       <span className="font-bold text-emerald-400">{atsResult.impactScore} / 25</span>
@@ -187,7 +187,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                  <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-slate-300 font-medium">Power Action Verbs</span>
                       <span className="font-bold text-purple-400">{atsResult.verbsScore} / 20</span>
@@ -197,7 +197,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                  <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-slate-300 font-medium">Readability & Length</span>
                       <span className="font-bold text-amber-400">{atsResult.lengthScore} / 15</span>
@@ -208,7 +208,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                   </div>
 
                   {atsResult.jobMatchScore !== undefined && (
-                    <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                    <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-slate-300 font-medium">Job Match Rate</span>
                         <span className="font-bold text-amber-300">{atsResult.jobMatchScore}%</span>
@@ -288,13 +288,13 @@ export const ATSScoreModal: React.FC<Props> = ({
                   value={jobDescription}
                   onChange={(e) => onJobDescriptionChange(e.target.value)}
                   placeholder="Paste job description here (e.g. 'Looking for a Senior Full Stack Engineer with 5+ years experience in React, TypeScript, Node.js, AWS, Kubernetes, Docker, PostgreSQL...')"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed font-mono"
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed font-mono"
                 />
               </div>
 
               {atsResult.jobMatchScore !== undefined && (
                 <div className="space-y-4 pt-2">
-                  <div className="p-4 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between">
                     <div>
                       <div className="text-xs font-semibold text-slate-300">Keyword Alignment Score</div>
                       <div className="text-2xl font-extrabold text-amber-400">{atsResult.jobMatchScore}% Match</div>
@@ -354,7 +354,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                 Why This Builder Ensures 100% ATS Compliance
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                   <div className="font-bold text-slate-200 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" /> Vector Selectable PDF
                   </div>
@@ -363,7 +363,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                   <div className="font-bold text-slate-200 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" /> Standard Section Headings
                   </div>
@@ -372,7 +372,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                   <div className="font-bold text-slate-200 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" /> No Unparseable Graphics or Tables
                   </div>
@@ -381,7 +381,7 @@ export const ATSScoreModal: React.FC<Props> = ({
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1">
+                <div className="p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 space-y-1">
                   <div className="font-bold text-slate-200 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" /> Plain Text (.txt) ATS Fallback
                   </div>
@@ -395,7 +395,7 @@ export const ATSScoreModal: React.FC<Props> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 bg-slate-800/90 border-t border-slate-700/80 flex items-center justify-between">
+        <div className="px-6 py-3.5 bg-zinc-900/90 border-t border-zinc-800/80 flex items-center justify-between">
           <span className="text-xs text-slate-400">
             Audit updates live as you edit your resume
           </span>

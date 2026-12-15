@@ -112,7 +112,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
       </div>
 
       {experiences.length === 0 ? (
-        <div className="p-8 text-center border-2 border-dashed border-slate-700 rounded-xl text-slate-400">
+        <div className="p-8 text-center border-2 border-dashed border-zinc-800 rounded-xl text-slate-400">
           <p className="text-sm font-medium">No work experience entries yet.</p>
           <p className="text-xs text-slate-500 mt-1">Click "Add Position" above or load a sample profile to get started.</p>
         </div>
@@ -123,7 +123,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
             return (
               <div 
                 key={exp.id}
-                className="bg-slate-800/80 border border-slate-700/80 rounded-xl overflow-hidden transition"
+                className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl overflow-hidden transition"
               >
                 {/* Position Item Header */}
                 <div 
@@ -178,7 +178,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
 
                 {/* Position Form Fields (Collapsible) */}
                 {isExpanded && (
-                  <div className="p-4 border-t border-slate-700/60 bg-slate-900/50 space-y-4">
+                  <div className="p-4 border-t border-zinc-800/60 bg-zinc-950/50 space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Job Title */}
                       <div>
@@ -190,7 +190,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                           value={exp.jobTitle}
                           onChange={(e) => updateExperience(exp.id, 'jobTitle', e.target.value)}
                           placeholder="e.g. Senior Software Engineer"
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                          className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                         />
                       </div>
 
@@ -204,7 +204,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                           value={exp.company}
                           onChange={(e) => updateExperience(exp.id, 'company', e.target.value)}
                           placeholder="e.g. Google / Microsoft / Acme Corp"
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                          className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                         />
                       </div>
 
@@ -218,7 +218,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                           value={exp.location}
                           onChange={(e) => updateExperience(exp.id, 'location', e.target.value)}
                           placeholder="e.g. New York, NY (or Remote)"
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                          className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                         />
                       </div>
 
@@ -233,7 +233,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                               type="checkbox"
                               checked={exp.current}
                               onChange={(e) => updateExperience(exp.id, 'current', e.target.checked)}
-                              className="rounded border-slate-700 text-sky-500 focus:ring-0"
+                              className="rounded border-zinc-800 text-sky-500 focus:ring-0"
                             />
                             I currently work here
                           </label>
@@ -244,7 +244,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                             value={exp.startDate}
                             onChange={(e) => updateExperience(exp.id, 'startDate', e.target.value)}
                             placeholder="Start (e.g. 2021-03)"
-                            className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                            className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                           />
                           <input
                             type="text"
@@ -252,14 +252,14 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                             value={exp.current ? 'Present' : exp.endDate}
                             onChange={(e) => updateExperience(exp.id, 'endDate', e.target.value)}
                             placeholder="End (e.g. 2023-08)"
-                            className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-50"
+                            className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-50"
                           />
                         </div>
                       </div>
                     </div>
 
                     {/* Bullet Points Section */}
-                    <div className="pt-2 border-t border-slate-800 space-y-2">
+                    <div className="pt-2 border-t border-zinc-800 space-y-2">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1">
                           <Zap className="w-3.5 h-3.5 text-amber-400" /> Key Achievements & Responsibilities
@@ -276,7 +276,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
 
                       {/* Preset Bullet Suggestions Drawer */}
                       {showPresetsFor === exp.id && (
-                        <div className="p-3 bg-slate-950/60 border border-sky-800/60 rounded-lg space-y-2 mb-2">
+                        <div className="p-3 bg-black/60 border border-sky-800/60 rounded-lg space-y-2 mb-2">
                           <div className="text-xs font-semibold text-sky-300">
                             Click to append high-impact achievement bullet:
                           </div>
@@ -289,7 +289,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                                   updateExperience(exp.id, 'bullets', [...exp.bullets.filter(Boolean), preset]);
                                   setShowPresetsFor(null);
                                 }}
-                                className="w-full text-left text-xs p-2 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+                                className="w-full text-left text-xs p-2 rounded bg-zinc-900 hover:bg-slate-700 text-slate-200 border border-zinc-800 transition"
                               >
                                 {preset}
                               </button>
@@ -314,7 +314,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                                     value={bullet}
                                     onChange={(e) => updateBullet(exp.id, bIdx, e.target.value)}
                                     placeholder="Accomplished [X] as measured by [Y] by doing [Z] (e.g. Spearheaded migration to microservices, reducing AWS spend by $85k)..."
-                                    className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed"
+                                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 leading-relaxed"
                                   />
                                   <div className="flex items-center justify-between mt-0.5">
                                     <div className="flex items-center gap-2">
@@ -348,8 +348,8 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
 
                               {/* Power Verb Picker Popover */}
                               {isVerbHelperOpen && (
-                                <div className="ml-5 p-2.5 bg-slate-950 border border-slate-700 rounded-lg text-xs space-y-2">
-                                  <div className="flex flex-wrap gap-1 border-b border-slate-800 pb-1.5">
+                                <div className="ml-5 p-2.5 bg-black border border-zinc-800 rounded-lg text-xs space-y-2">
+                                  <div className="flex flex-wrap gap-1 border-b border-zinc-800 pb-1.5">
                                     {ACTION_VERB_CATEGORIES.map(cat => (
                                       <button
                                         key={cat.category}
@@ -358,7 +358,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                                         className={`px-2 py-0.5 text-[10px] rounded transition ${
                                           activeVerbCategory === cat.category
                                             ? 'bg-sky-600 text-white font-medium'
-                                            : 'text-slate-400 hover:bg-slate-800'
+                                            : 'text-slate-400 hover:bg-zinc-900'
                                         }`}
                                       >
                                         {cat.category}
@@ -371,7 +371,7 @@ export const ExperienceForm: React.FC<Props> = ({ experiences, onChange }) => {
                                         key={verb}
                                         type="button"
                                         onClick={() => insertActionVerb(exp.id, bIdx, verb)}
-                                        className="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-sky-700 text-slate-200 border border-slate-700 transition"
+                                        className="text-[11px] px-2 py-0.5 rounded bg-zinc-900 hover:bg-sky-700 text-slate-200 border border-zinc-800 transition"
                                       >
                                         + {verb}
                                       </button>

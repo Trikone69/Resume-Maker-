@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  html,
   body {
-    @apply bg-slate-950 text-slate-100 font-sans;
+    @apply bg-black text-zinc-100 font-sans;
   }
 }
 
@@ -110,16 +111,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.4);
+  background: rgba(113, 113, 122, 0.45);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.6);
+  background: rgba(161, 161, 170, 0.7);
 }
 
 @keyframes fadeIn {
@@ -127,6 +128,24 @@
   to { opacity: 1; transform: scale(1); }
 }
 
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-7px) rotate(-3deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(6deg); }
+  50% { transform: translateY(7px) rotate(3deg); }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.15s ease-out forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6s ease-in-out infinite;
 }

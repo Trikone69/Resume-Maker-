@@ -75,11 +75,11 @@ export const ExportModal: React.FC<Props> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
       <div 
-        className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+        className="w-full max-w-2xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-800/90 border-b border-slate-700/80 flex items-center justify-between">
+        <div className="px-6 py-4 bg-zinc-900/90 border-b border-zinc-800/80 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FileDown className="w-5 h-5 text-sky-400" />
             <h2 className="text-base font-bold text-slate-100">
@@ -96,7 +96,7 @@ export const ExportModal: React.FC<Props> = ({
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-slate-800 bg-slate-900/60 px-6">
+        <div className="flex border-b border-zinc-800 bg-zinc-950/60 px-6">
           <button
             type="button"
             onClick={() => setActiveTab('pdf')}
@@ -146,7 +146,7 @@ export const ExportModal: React.FC<Props> = ({
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-2 text-xs text-slate-300">
+              <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-2 text-xs text-slate-300">
                 <div className="font-bold text-slate-100">Recommended Browser Print Settings:</div>
                 <ul className="list-disc list-inside space-y-1 text-slate-400">
                   <li><strong>Destination:</strong> Save as PDF</li>
@@ -179,7 +179,7 @@ export const ExportModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={handleCopyText}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-semibold transition"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-slate-700 text-slate-200 border border-zinc-800 rounded-lg text-xs font-semibold transition"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? 'Copied!' : 'Copy to Clipboard'}
@@ -194,7 +194,7 @@ export const ExportModal: React.FC<Props> = ({
                 </div>
               </div>
 
-              <pre className="p-4 bg-slate-950 border border-slate-800 rounded-xl text-[11px] font-mono text-slate-300 leading-relaxed overflow-x-auto max-h-72 whitespace-pre-wrap select-all">
+              <pre className="p-4 bg-black border border-zinc-800 rounded-xl text-[11px] font-mono text-slate-300 leading-relaxed overflow-x-auto max-h-72 whitespace-pre-wrap select-all">
                 {plainText}
               </pre>
             </div>
@@ -202,7 +202,7 @@ export const ExportModal: React.FC<Props> = ({
 
           {activeTab === 'json' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-3">
+              <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
                 <div className="text-xs font-bold text-slate-100">Save Your Progress</div>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   Export your resume as a JSON backup file. You can load this file anytime to restore your data or create multiple versions for different job applications.
@@ -216,7 +216,7 @@ export const ExportModal: React.FC<Props> = ({
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-3">
+              <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
                 <div className="text-xs font-bold text-slate-100">Restore from JSON</div>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   Upload a previously saved resume JSON file to restore your information.
@@ -236,7 +236,7 @@ export const ExportModal: React.FC<Props> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 bg-slate-800/90 border-t border-slate-700/80 flex justify-end">
+        <div className="px-6 py-3.5 bg-zinc-900/90 border-t border-zinc-800/80 flex justify-end">
           <button
             type="button"
             onClick={onClose}

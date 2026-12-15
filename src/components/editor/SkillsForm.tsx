@@ -77,7 +77,7 @@ export const SkillsForm: React.FC<Props> = ({ skills, onChange }) => {
           <p className="text-xs text-slate-400">
             Organize skills by category for optimal ATS keyword parsing.
           </p>
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-sky-400 font-medium border border-slate-700">
+          <span className="text-[11px] px-2 py-0.5 rounded-full bg-zinc-900 text-sky-400 font-medium border border-zinc-800">
             {totalSkillCount} total skills
           </span>
         </div>
@@ -91,7 +91,7 @@ export const SkillsForm: React.FC<Props> = ({ skills, onChange }) => {
       </div>
 
       {/* Quick Add Pill Suggestions */}
-      <div className="p-3 bg-slate-800/40 border border-slate-700/60 rounded-xl space-y-1.5">
+      <div className="p-3 bg-zinc-900/40 border border-zinc-800/60 rounded-xl space-y-1.5">
         <div className="text-[11px] font-semibold text-slate-300 flex items-center gap-1">
           <Sparkles className="w-3 h-3 text-amber-400" /> Quick Add Popular Skills:
         </div>
@@ -106,7 +106,7 @@ export const SkillsForm: React.FC<Props> = ({ skills, onChange }) => {
                   addSkillToCategory(targetCat.id, skill);
                 }
               }}
-              className="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-sky-700 text-slate-300 hover:text-white border border-slate-700 transition"
+              className="text-[11px] px-2 py-0.5 rounded bg-zinc-900 hover:bg-sky-700 text-slate-300 hover:text-white border border-zinc-800 transition"
             >
               + {skill}
             </button>
@@ -117,7 +117,7 @@ export const SkillsForm: React.FC<Props> = ({ skills, onChange }) => {
       {/* Categories */}
       <div className="space-y-3">
         {skills.map((cat) => (
-          <div key={cat.id} className="p-3.5 bg-slate-800/80 border border-slate-700/80 rounded-xl space-y-2.5">
+          <div key={cat.id} className="p-3.5 bg-zinc-900/80 border border-zinc-800/80 rounded-xl space-y-2.5">
             <div className="flex items-center justify-between gap-3">
               <input
                 type="text"
@@ -141,7 +141,7 @@ export const SkillsForm: React.FC<Props> = ({ skills, onChange }) => {
               {cat.skills.map((skill, sIdx) => (
                 <span
                   key={sIdx}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs bg-slate-900 text-sky-300 border border-slate-700"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs bg-zinc-950 text-sky-300 border border-zinc-800"
                 >
                   <Tag className="w-2.5 h-2.5 text-sky-400" />
                   {skill}
@@ -164,7 +164,7 @@ export const SkillsForm: React.FC<Props> = ({ skills, onChange }) => {
                 onChange={(e) => setNewSkillInput({ ...newSkillInput, [cat.id]: e.target.value })}
                 onKeyDown={(e) => handleKeyDown(cat.id, e)}
                 placeholder="Type skill and press Enter (or comma)..."
-                className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="flex-1 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
               />
               <button
                 type="button"

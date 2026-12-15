@@ -60,14 +60,14 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
       </div>
 
       {education.length === 0 ? (
-        <div className="p-8 text-center border-2 border-dashed border-slate-700 rounded-xl text-slate-400">
+        <div className="p-8 text-center border-2 border-dashed border-zinc-800 rounded-xl text-slate-400">
           <p className="text-sm font-medium">No education history added.</p>
           <p className="text-xs text-slate-500 mt-1">Click "Add Degree" to add your academic credentials.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {education.map((edu, index) => (
-            <div key={edu.id} className="p-4 bg-slate-800/80 border border-slate-700/80 rounded-xl space-y-3">
+            <div key={edu.id} className="p-4 bg-zinc-900/80 border border-zinc-800/80 rounded-xl space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
                   <GraduationCap className="w-4 h-4" /> Degree #{index + 1}
@@ -110,7 +110,7 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
                     value={edu.degree}
                     onChange={(e) => updateEducation(edu.id, 'degree', e.target.value)}
                     placeholder="e.g. Bachelor of Science / Master of Science"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
 
@@ -124,7 +124,7 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
                     value={edu.fieldOfStudy}
                     onChange={(e) => updateEducation(edu.id, 'fieldOfStudy', e.target.value)}
                     placeholder="e.g. Computer Science / Business Administration"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
 
@@ -138,7 +138,7 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
                     value={edu.institution}
                     onChange={(e) => updateEducation(edu.id, 'institution', e.target.value)}
                     placeholder="e.g. Stanford University"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
 
@@ -152,7 +152,7 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
                     value={edu.location}
                     onChange={(e) => updateEducation(edu.id, 'location', e.target.value)}
                     placeholder="e.g. Stanford, CA"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
 
@@ -167,7 +167,7 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
                         type="checkbox"
                         checked={edu.current}
                         onChange={(e) => updateEducation(edu.id, 'current', e.target.checked)}
-                        className="rounded border-slate-700 text-sky-500 focus:ring-0"
+                        className="rounded border-zinc-800 text-sky-500 focus:ring-0"
                       />
                       Currently Enrolled
                     </label>
@@ -178,7 +178,7 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
                       value={edu.startDate}
                       onChange={(e) => updateEducation(edu.id, 'startDate', e.target.value)}
                       placeholder="Start (e.g. 2018)"
-                      className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                     />
                     <input
                       type="text"
@@ -186,7 +186,7 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
                       value={edu.current ? 'Present' : edu.endDate}
                       onChange={(e) => updateEducation(edu.id, 'endDate', e.target.value)}
                       placeholder="Graduation (e.g. 2022)"
-                      className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-50"
+                      className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -202,14 +202,14 @@ export const EducationForm: React.FC<Props> = ({ education, onChange }) => {
                       value={edu.gpa}
                       onChange={(e) => updateEducation(edu.id, 'gpa', e.target.value)}
                       placeholder="GPA (e.g. 3.8 / 4.0)"
-                      className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                     />
                     <input
                       type="text"
                       value={edu.honors}
                       onChange={(e) => updateEducation(edu.id, 'honors', e.target.value)}
                       placeholder="e.g. Magna Cum Laude"
-                      className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                     />
                   </div>
                 </div>

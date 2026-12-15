@@ -89,14 +89,14 @@ export const CustomSectionsForm: React.FC<Props> = ({ sections, onChange }) => {
       </div>
 
       {sections.length === 0 ? (
-        <div className="p-8 text-center border-2 border-dashed border-slate-700 rounded-xl text-slate-400">
+        <div className="p-8 text-center border-2 border-dashed border-zinc-800 rounded-xl text-slate-400">
           <p className="text-sm font-medium">No custom sections added.</p>
           <p className="text-xs text-slate-500 mt-1">Optional: Add publications, speaking engagements, or awards.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {sections.map((section) => (
-            <div key={section.id} className="p-4 bg-slate-800/80 border border-slate-700/80 rounded-xl space-y-3">
+            <div key={section.id} className="p-4 bg-zinc-900/80 border border-zinc-800/80 rounded-xl space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-1">
                   <Layers className="w-4 h-4 text-sky-400" />
@@ -120,7 +120,7 @@ export const CustomSectionsForm: React.FC<Props> = ({ sections, onChange }) => {
               {/* Items in custom section */}
               <div className="space-y-3 pt-2">
                 {section.items.map((item) => (
-                  <div key={item.id} className="p-3 bg-slate-900 border border-slate-700 rounded-lg space-y-2">
+                  <div key={item.id} className="p-3 bg-zinc-950 border border-zinc-800 rounded-lg space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-slate-400 font-medium">Entry</span>
                       <button
@@ -138,28 +138,28 @@ export const CustomSectionsForm: React.FC<Props> = ({ sections, onChange }) => {
                         value={item.title}
                         onChange={(e) => updateItem(section.id, item.id, 'title', e.target.value)}
                         placeholder="Entry Title / Award Name"
-                        className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                       />
                       <input
                         type="text"
                         value={item.subtitle}
                         onChange={(e) => updateItem(section.id, item.id, 'subtitle', e.target.value)}
                         placeholder="Subtitle / Organization"
-                        className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                       />
                       <input
                         type="text"
                         value={item.date}
                         onChange={(e) => updateItem(section.id, item.id, 'date', e.target.value)}
                         placeholder="Year / Date (e.g. 2023)"
-                        className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                       />
                       <input
                         type="text"
                         value={item.description}
                         onChange={(e) => updateItem(section.id, item.id, 'description', e.target.value)}
                         placeholder="Brief description or outcome"
-                        className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                        className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                       />
                     </div>
                   </div>

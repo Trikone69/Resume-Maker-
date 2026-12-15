@@ -1,4 +1,4 @@
-const CACHE_NAME = 'resumeforge-v1.3';
+const CACHE_NAME = 'auracv-v2.0';
 
 const STATIC_ASSETS = [
   './',

@@ -98,14 +98,14 @@ export const ProjectsForm: React.FC<Props> = ({ projects, onChange }) => {
       </div>
 
       {projects.length === 0 ? (
-        <div className="p-8 text-center border-2 border-dashed border-slate-700 rounded-xl text-slate-400">
+        <div className="p-8 text-center border-2 border-dashed border-zinc-800 rounded-xl text-slate-400">
           <p className="text-sm font-medium">No projects added yet.</p>
           <p className="text-xs text-slate-500 mt-1">Add portfolio projects to demonstrate practical skills.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {projects.map((proj, index) => (
-            <div key={proj.id} className="p-4 bg-slate-800/80 border border-slate-700/80 rounded-xl space-y-3">
+            <div key={proj.id} className="p-4 bg-zinc-900/80 border border-zinc-800/80 rounded-xl space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
                   <FolderGit2 className="w-4 h-4" /> Project #{index + 1}: {proj.title || 'Untitled'}
@@ -148,7 +148,7 @@ export const ProjectsForm: React.FC<Props> = ({ projects, onChange }) => {
                     value={proj.title}
                     onChange={(e) => updateProject(proj.id, 'title', e.target.value)}
                     placeholder="e.g. Distributed Task Queue"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
 
@@ -162,7 +162,7 @@ export const ProjectsForm: React.FC<Props> = ({ projects, onChange }) => {
                     value={proj.subtitle}
                     onChange={(e) => updateProject(proj.id, 'subtitle', e.target.value)}
                     placeholder="e.g. Creator & Lead Developer"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
 
@@ -176,7 +176,7 @@ export const ProjectsForm: React.FC<Props> = ({ projects, onChange }) => {
                     value={proj.link}
                     onChange={(e) => updateProject(proj.id, 'link', e.target.value)}
                     placeholder="e.g. https://myproject.app"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
 
@@ -190,19 +190,19 @@ export const ProjectsForm: React.FC<Props> = ({ projects, onChange }) => {
                     value={proj.github}
                     onChange={(e) => updateProject(proj.id, 'github', e.target.value)}
                     placeholder="e.g. https://github.com/user/project"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
               </div>
 
               {/* Tech Stack Tags */}
-              <div className="pt-2 border-t border-slate-700/60 space-y-1.5">
+              <div className="pt-2 border-t border-zinc-800/60 space-y-1.5">
                 <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
                   Technologies Used
                 </label>
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {proj.techStack.map((tech, tIdx) => (
-                    <span key={tIdx} className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-200 border border-slate-700">
+                    <span key={tIdx} className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-zinc-950 text-slate-200 border border-zinc-800">
                       {tech}
                       <button type="button" onClick={() => removeTech(proj.id, tIdx)} className="hover:text-rose-400">
                         <X className="w-3 h-3" />
@@ -222,7 +222,7 @@ export const ProjectsForm: React.FC<Props> = ({ projects, onChange }) => {
                       }
                     }}
                     placeholder="Add technology (e.g. React, Go, Docker) and press Enter..."
-                    className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="flex-1 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                   <button
                     type="button"
@@ -235,7 +235,7 @@ export const ProjectsForm: React.FC<Props> = ({ projects, onChange }) => {
               </div>
 
               {/* Project Bullets */}
-              <div className="pt-2 border-t border-slate-700/60 space-y-2">
+              <div className="pt-2 border-t border-zinc-800/60 space-y-2">
                 <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
                   Bullet Points / Key Contributions
                 </label>
@@ -246,7 +246,7 @@ export const ProjectsForm: React.FC<Props> = ({ projects, onChange }) => {
                       value={b}
                       onChange={(e) => updateBullet(proj.id, bIdx, e.target.value)}
                       placeholder="Built X using Y, achieving Z (e.g. Gained 1,500+ GitHub stars and 20k active downloads)..."
-                      className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      className="flex-1 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
                     />
                     <button
                       type="button"

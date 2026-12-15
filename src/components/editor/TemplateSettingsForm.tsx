@@ -192,7 +192,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
                 className={`relative p-3.5 rounded-xl border-2 cursor-pointer transition flex flex-col justify-between ${
                   isSelected
                     ? 'border-sky-500 bg-sky-950/40 shadow-md ring-1 ring-sky-500'
-                    : 'border-slate-700 bg-slate-800/80 hover:border-slate-600 hover:bg-slate-800'
+                    : 'border-zinc-800 bg-zinc-900/80 hover:border-slate-600 hover:bg-zinc-900'
                 }`}
               >
                 <div>
@@ -204,14 +204,14 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700 inline-block mb-1.5">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-900 text-sky-300 border border-zinc-800 inline-block mb-1.5">
                     {tmpl.tag}
                   </span>
                   <p className="text-xs text-slate-400 leading-relaxed mb-2">
                     {tmpl.description}
                   </p>
                 </div>
-                <div className="text-[10.5px] font-semibold text-emerald-400 flex items-center gap-1 pt-1.5 border-t border-slate-700/50">
+                <div className="text-[10.5px] font-semibold text-emerald-400 flex items-center gap-1 pt-1.5 border-t border-zinc-800/50">
                   <FileCheck className="w-3 h-3" /> {tmpl.score}
                 </div>
               </div>
@@ -221,7 +221,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
       </div>
 
       {/* Typography Selection */}
-      <div className="pt-4 border-t border-slate-800">
+      <div className="pt-4 border-t border-zinc-800">
         <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
           <Type className="w-3.5 h-3.5 text-sky-400" /> Typography & Font Family
         </label>
@@ -236,7 +236,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
                 className={`p-2.5 rounded-lg border text-left transition ${
                   isSelected
                     ? 'border-sky-500 bg-sky-950/40 text-slate-100'
-                    : 'border-slate-700 bg-slate-800/80 text-slate-300 hover:border-slate-600'
+                    : 'border-zinc-800 bg-zinc-900/80 text-slate-300 hover:border-slate-600'
                 }`}
               >
                 <div className={`text-sm font-bold ${font.fontClass}`}>
@@ -252,7 +252,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
       </div>
 
       {/* Accent Colors */}
-      <div className="pt-4 border-t border-slate-800">
+      <div className="pt-4 border-t border-zinc-800">
         <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
           <Palette className="w-3.5 h-3.5 text-sky-400" /> Accent Color
         </label>
@@ -275,7 +275,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
             );
           })}
 
-          <div className="flex items-center gap-1.5 ml-2 bg-slate-800 border border-slate-700 px-2.5 py-1.5 rounded-lg">
+          <div className="flex items-center gap-1.5 ml-2 bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 rounded-lg">
             <span className="text-xs text-slate-400">Custom:</span>
             <input
               type="color"
@@ -291,7 +291,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
       </div>
 
       {/* Sizing & Spacing Adjustments */}
-      <div className="pt-4 border-t border-slate-800 space-y-4">
+      <div className="pt-4 border-t border-zinc-800 space-y-4">
         <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
           <Sliders className="w-3.5 h-3.5 text-sky-400" /> Document Geometry & Spacing
         </label>
@@ -302,7 +302,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
             <label className="block text-[11px] text-slate-400 font-medium mb-1">
               Text Size
             </label>
-            <div className="grid grid-cols-3 gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
+            <div className="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
               {(['compact', 'normal', 'spacious'] as FontSize[]).map((sz) => (
                 <button
                   key={sz}
@@ -325,7 +325,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
             <label className="block text-[11px] text-slate-400 font-medium mb-1">
               Page Margins
             </label>
-            <div className="grid grid-cols-3 gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
+            <div className="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
               {(['compact', 'normal', 'spacious'] as MarginSize[]).map((mg) => (
                 <button
                   key={mg}
@@ -348,7 +348,7 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
             <label className="block text-[11px] text-slate-400 font-medium mb-1">
               Paper Standard
             </label>
-            <div className="grid grid-cols-2 gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
+            <div className="grid grid-cols-2 gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
               {(['a4', 'letter'] as PaperSize[]).map((ps) => (
                 <button
                   key={ps}
