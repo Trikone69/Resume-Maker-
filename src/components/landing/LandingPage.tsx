@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { SAMPLE_PROFILES } from '../../data/sampleProfiles';
+import { TEMPLATE_CATALOG, TEMPLATE_CATEGORIES, TemplateCategory } from '../../data/templateCatalog';
 import { TemplateId } from '../../types/resume';
 import { BrandLogo } from '../common/BrandLogo';
 import {
@@ -7,7 +8,14 @@ import {
   StickerMainCharacter,
   StickerNoCapPdf,
   StickerHiredBolt,
+  StickerZeroFlop,
+  StickerLockedIn,
+  StickerRecruiterApproved,
+  StickerSlayRatio,
+  StickerRizzBolt,
   StickerY2KChromeStar,
+  StickerPixelHeart,
+  StickerAuraCoin,
   StickerAuraStamp
 } from '../common/AestheticStickers';
 import {
@@ -50,220 +58,6 @@ interface Props {
   isInstalled?: boolean;
 }
 
-interface TemplateCard {
-  id: TemplateId;
-  name: string;
-  cat: string;
-  score: string;
-  desc: string;
-  color: string;
-  badge: string;
-  features: string[];
-}
-
-const TEMPLATE_SHOWCASE: TemplateCard[] = [
-  {
-    id: 'ats-classic',
-    name: 'ATS Classic',
-    cat: 'Standard',
-    score: '99% ATS Friendly',
-    desc: 'The gold-standard single-column layout. High contrast, standard headers, universally parsed by all ATS platforms.',
-    color: '#0f172a',
-    badge: 'Universal #1',
-    features: ['Single-column sequential DOM', 'High contrast headings', 'Workday & Taleo tested']
-  },
-  {
-    id: 'federal-usajobs',
-    name: 'Federal Government & USAJOBS',
-    cat: 'Legal',
-    score: '99% ATS Friendly',
-    desc: 'Official USAJOBS / OPM format with GS Series, Security Clearance, hours per week, supervisor contacts, and KSA competencies.',
-    color: '#1e3a8a',
-    badge: 'OPM USAJOBS',
-    features: ['GS Series & Pay Grade', 'Active Clearance status', 'KSA narrative format']
-  },
-  {
-    id: 'cybersecurity-infosec',
-    name: 'Cybersecurity & SOC Defense',
-    cat: 'Tech',
-    score: '99% ATS Friendly',
-    desc: 'Designed for cybersecurity engineers and analysts with SIEM tooling matrix, threat defense callouts, and security certs.',
-    color: '#0369a1',
-    badge: 'SOC & Infosec',
-    features: ['SIEM & Tooling matrix', 'Incident response metrics', 'Security certs callout']
-  },
-  {
-    id: 'data-ai-scientist',
-    name: 'Data Science & AI / ML Specialist',
-    cat: 'Tech',
-    score: '98% ATS Friendly',
-    desc: 'Highlights machine learning models, statistical evaluation metrics, big data pipelines, and Kaggle/research benchmarks.',
-    color: '#059669',
-    badge: 'AI & Machine Learning',
-    features: ['Model evaluation metrics', 'Big data stack', 'Production ML deployments']
-  },
-  {
-    id: 'entry-internship',
-    name: 'Early Career & Campus Graduate',
-    cat: 'Academic',
-    score: '99% ATS Friendly',
-    desc: 'Optimized for campus recruitment, internships, and new grads with education, capstone projects, and coursework upfront.',
-    color: '#0284c7',
-    badge: 'Students & Interns',
-    features: ['Education & coursework first', 'Capstone project focus', 'High-impact GPA / honors']
-  },
-  {
-    id: 'executive-board',
-    name: 'C-Suite & Board of Directors',
-    cat: 'Executive',
-    score: '99% ATS Friendly',
-    desc: 'Prestige corporate leadership format highlighting enterprise governance, P&L ownership, M&A transactions, and shareholder return.',
-    color: '#1e293b',
-    badge: 'CEO & Advisory Board',
-    features: ['Enterprise governance', 'P&L / EBITDA impact', 'Board directorships']
-  },
-  {
-    id: 'ivy-league',
-    name: 'Ivy League & Academic',
-    cat: 'Academic',
-    score: '99% ATS Friendly',
-    desc: 'Prestigious Harvard & Oxford style. Classic serif typography with research, publications, grants, and honors hierarchy.',
-    color: '#78350f',
-    badge: 'Higher Ed & PhD',
-    features: ['Distinguished serif font', 'Formal grants & research', 'Education-first layout']
-  },
-  {
-    id: 'tech-lead',
-    name: 'Tech Lead & Architect',
-    cat: 'Tech',
-    score: '99% ATS Friendly',
-    desc: 'Engineered for senior engineers, cloud architects, and tech leads. Highlights system architecture, tech stacks, and scale.',
-    color: '#0284c7',
-    badge: 'Senior & Staff Dev',
-    features: ['Tech stack matrix', 'Architecture callouts', 'GitHub & project links']
-  },
-  {
-    id: 'startup-founder',
-    name: 'Startup Founder & PM',
-    cat: 'Executive',
-    score: '98% ATS Friendly',
-    desc: 'High-impact product leader format emphasizing business traction, ARR revenue growth, and strategic roadmap launches.',
-    color: '#4f46e5',
-    badge: 'Product & Growth',
-    features: ['Revenue & metric highlights', 'Product launches', 'Strategic competencies']
-  },
-  {
-    id: 'modern-sidebar',
-    name: 'Modern Sidebar Hybrid',
-    cat: 'Design',
-    score: '97% ATS Friendly',
-    desc: 'Sleek left meta rail for skills & education with linear ATS DOM reading order to ensure 100% crawler compatibility.',
-    color: '#0f766e',
-    badge: 'Contemporary',
-    features: ['Two-tone balanced layout', 'Linear crawler stream', 'Skills & contact rail']
-  },
-  {
-    id: 'minimalist-bold',
-    name: 'Minimalist Bold',
-    cat: 'Design',
-    score: '99% ATS Friendly',
-    desc: 'Swiss-inspired high-contrast black typography, strong geometric dividers, and spacious distraction-free layout.',
-    color: '#000000',
-    badge: 'Swiss Typographic',
-    features: ['Bold uppercase headers', 'Generous whitespace', 'Maximum legibility']
-  },
-  {
-    id: 'finance-corporate',
-    name: 'Corporate & Finance',
-    cat: 'Finance',
-    score: '99% ATS Friendly',
-    desc: 'Crisp borders, high data density, structured financial deals alignment, and rigorous corporate hierarchy.',
-    color: '#1e3a8a',
-    badge: 'Wall Street Standard',
-    features: ['High data density', 'Deal transaction format', 'Garamond / Serif option']
-  },
-  {
-    id: 'legal-consulting',
-    name: 'Legal & Consulting',
-    cat: 'Legal',
-    score: '99% ATS Friendly',
-    desc: 'Prestigious Garamond serif, formal case representations, bar admissions, court admissions, and advisory records.',
-    color: '#334155',
-    badge: 'Counsel & Advisory',
-    features: ['Formal legal taxonomy', 'Bar admissions section', 'Litigation & casework']
-  },
-  {
-    id: 'medical-clinical',
-    name: 'Medical & Healthcare',
-    cat: 'Healthcare',
-    score: '98% ATS Friendly',
-    desc: 'Prominent board certifications, state licensure, unit telemetry, and patient ratio indicators.',
-    color: '#0284c7',
-    badge: 'Nursing & Clinical',
-    features: ['Licensure & board certs', 'Clinical unit indicators', 'HIPAA compliant structure']
-  },
-  {
-    id: 'technical-grid',
-    name: 'Technical / Developer',
-    cat: 'Tech',
-    score: '98% ATS Friendly',
-    desc: 'Monospace code accents with structured skills matrix and highlighted project repositories.',
-    color: '#334155',
-    badge: 'Engineers & DevOps',
-    features: ['Monospace accents', 'Categorized skills matrix', 'Direct code links']
-  },
-  {
-    id: 'nordic-clean',
-    name: 'Nordic Minimalist',
-    cat: 'Standard',
-    score: '97% ATS Friendly',
-    desc: 'Spacious high-legibility layout, clean divider accents, and modern typography hierarchy.',
-    color: '#059669',
-    badge: 'Scandinavian',
-    features: ['Relaxed breathing room', 'Subtle dividers', 'Modern sans-serif']
-  },
-  {
-    id: 'executive',
-    name: 'Executive Leadership',
-    cat: 'Executive',
-    score: '97% ATS Friendly',
-    desc: 'Refined serif typography with double-line dividers and centered prestige styling for VPs and Directors.',
-    color: '#1e293b',
-    badge: 'Director & C-Suite',
-    features: ['Prestige centered header', 'Double hairline rules', 'Board credentials']
-  },
-  {
-    id: 'modern-clean',
-    name: 'Modern Clean',
-    cat: 'Tech',
-    score: '96% ATS Friendly',
-    desc: 'Clean modern look with subtle colored side borders, pill tags, and sleek section dividers.',
-    color: '#0284c7',
-    badge: 'Tech Favorite',
-    features: ['Subtle accent bars', 'Skill pill tags', 'Clean modern flow']
-  },
-  {
-    id: 'creative-minimal',
-    name: 'Creative & Growth',
-    cat: 'Creative',
-    score: '95% ATS Friendly',
-    desc: 'Stylish left accent bar, portfolio link badges, and modern project showcases for marketing & design.',
-    color: '#7c3aed',
-    badge: 'Growth & Creative',
-    features: ['Left accent bar', 'Portfolio link badges', 'Project gallery highlights']
-  },
-  {
-    id: 'elegant-compact',
-    name: 'Elegant Compact',
-    cat: 'Standard',
-    score: '92% ATS Friendly',
-    desc: 'Two-column semantic layout designed to maximize space while preserving linear ATS reading order.',
-    color: '#475569',
-    badge: 'Dense 1-Page',
-    features: ['Maximum space utilization', 'Linear ATS reading order', 'Dual column display']
-  }
-];
-
 export const LandingPage: React.FC<Props> = ({
   onStartBuilding,
   onSelectTemplate,
@@ -272,17 +66,25 @@ export const LandingPage: React.FC<Props> = ({
   canInstallNatively,
   isInstalled
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedCategory, setSelectedCategory] = useState<TemplateCategory>('All');
+  const [templateSearch, setTemplateSearch] = useState<string>('');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   // Interactive ATS keyword demo state
   const [demoRole, setDemoRole] = useState<'software' | 'product' | 'finance'>('software');
 
-  const categories = ['All', 'Tech', 'Executive', 'Finance', 'Academic', 'Healthcare', 'Legal', 'Design'];
-
-  const filteredTemplates = selectedCategory === 'All'
-    ? TEMPLATE_SHOWCASE
-    : TEMPLATE_SHOWCASE.filter(t => t.cat === selectedCategory || (selectedCategory === 'Tech' && (t.cat === 'Tech' || t.id.includes('tech'))));
+  const filteredTemplates = TEMPLATE_CATALOG.filter((t) => {
+    const matchesCategory = selectedCategory === 'All' || t.cat === selectedCategory;
+    const q = templateSearch.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      t.name.toLowerCase().includes(q) ||
+      t.tag.toLowerCase().includes(q) ||
+      t.cat.toLowerCase().includes(q) ||
+      t.badge.toLowerCase().includes(q) ||
+      t.desc.toLowerCase().includes(q);
+    return matchesCategory && matchesQuery;
+  });
 
   const demoScenarios = {
     software: {
@@ -378,7 +180,7 @@ export const LandingPage: React.FC<Props> = ({
 
         <div className="flex items-center gap-2 sm:gap-3">
           <a href="#templates" className="text-xs font-semibold text-zinc-300 hover:text-white hidden md:block transition">
-            20 Templates
+            {TEMPLATE_CATALOG.length} Templates
           </a>
           <a href="#app-download" className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 hidden sm:block transition">
             Get App
@@ -426,28 +228,42 @@ export const LandingPage: React.FC<Props> = ({
 
         {/* Floating Gen-Z Aesthetic Stickers (Desktop / Tablet) — Moving + Hyperlinked */}
         <div className="hidden lg:block pointer-events-auto">
-          <div className="absolute top-12 left-4 xl:left-8 animate-float-slow">
+          <div className="absolute top-10 left-4 xl:left-6 animate-float-slow">
             <StickerAtsPass
               href="#scanner-demo"
               title="Test Live ATS Scanner"
               className="-rotate-6"
             />
           </div>
-          <div className="absolute top-28 right-4 xl:right-8 animate-float-reverse">
+          <div className="absolute top-12 right-4 xl:right-6 animate-float-reverse">
             <StickerMainCharacter
               href="#templates"
-              title="Browse 20 Main-Character Templates"
+              title={`Browse ${TEMPLATE_CATALOG.length} Main-Character Templates`}
               className="rotate-6"
             />
           </div>
-          <div className="absolute bottom-36 left-6 xl:left-12 animate-float-reverse">
+          <div className="absolute top-44 left-2 xl:left-4 animate-float-reverse">
+            <StickerLockedIn
+              href="#jobs"
+              title="Lock In Your Role Preset"
+              className="-rotate-3"
+            />
+          </div>
+          <div className="absolute top-44 right-2 xl:right-4 animate-float-slow">
+            <StickerSlayRatio
+              href="#templates"
+              title="Enter Your Interview Era"
+              className="rotate-3"
+            />
+          </div>
+          <div className="absolute bottom-36 left-6 xl:left-10 animate-float-reverse">
             <StickerNoCapPdf
               href="#how-it-works"
               title="See Zero-Border Vector PDF Tech"
               className="-rotate-3"
             />
           </div>
-          <div className="absolute bottom-32 right-8 xl:right-12 animate-float-slow">
+          <div className="absolute bottom-32 right-6 xl:right-10 animate-float-slow">
             <StickerHiredBolt
               href="#jobs"
               title="Jump to Instant Job Presets"
@@ -456,22 +272,32 @@ export const LandingPage: React.FC<Props> = ({
           </div>
           <StickerY2KChromeStar
             href="#templates"
-            title="Explore 20 Templates"
-            className="w-11 h-11 absolute top-14 right-28 opacity-90"
+            title={`Explore ${TEMPLATE_CATALOG.length} Templates`}
+            className="w-11 h-11 absolute top-20 right-44 opacity-90"
           />
           <StickerY2KChromeStar
             href="#app-download"
             title="Install AuraCV App"
-            className="w-8 h-8 absolute bottom-44 left-32 opacity-85"
+            className="w-8 h-8 absolute bottom-44 left-36 opacity-85"
+          />
+          <StickerPixelHeart
+            href="#templates"
+            title="55+ Curated Templates"
+            className="w-10 h-10 absolute top-24 left-44 opacity-90"
+          />
+          <StickerAuraCoin
+            href="#scanner-demo"
+            title="100% ATS Score Verified"
+            className="w-12 h-12 absolute bottom-44 right-40 opacity-90"
           />
         </div>
 
         <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 shadow-sm">
           <a href="#templates" className="inline-flex items-center gap-1.5 font-bold text-white hover:text-lime-300 transition">
-            <Sparkles className="w-3.5 h-3.5 text-lime-400" /> AuraCV Drop:
+            <Sparkles className="w-3.5 h-3.5 text-lime-400" /> AuraCV Mega Drop:
           </a>
           <a href="#templates" className="hover:text-cyan-300 underline decoration-zinc-700 hover:decoration-cyan-400 underline-offset-4 transition">
-            20 ATS Templates
+            {TEMPLATE_CATALOG.length} ATS Templates
           </a>
           <span className="text-zinc-600">•</span>
           <a
@@ -550,7 +376,7 @@ export const LandingPage: React.FC<Props> = ({
             href="#templates"
             className="w-full sm:w-auto px-6 py-3.5 bg-zinc-950 hover:bg-zinc-900 text-zinc-200 border border-zinc-700 font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2"
           >
-            <Palette className="w-4 h-4 text-cyan-400" /> Explore 20 ATS Templates
+            <Palette className="w-4 h-4 text-cyan-400" /> Explore {TEMPLATE_CATALOG.length} ATS Templates
           </a>
         </div>
 
@@ -558,8 +384,12 @@ export const LandingPage: React.FC<Props> = ({
         <div className="mt-8 flex lg:hidden flex-wrap justify-center items-center gap-2.5">
           <StickerAtsPass href="#scanner-demo" className="-rotate-2" />
           <StickerMainCharacter href="#templates" className="rotate-2" />
-          <StickerNoCapPdf href="#how-it-works" className="-rotate-1" />
-          <StickerHiredBolt href="#jobs" className="rotate-2" />
+          <StickerZeroFlop href="#templates" className="-rotate-2" />
+          <StickerLockedIn href="#jobs" className="rotate-1" />
+          <StickerSlayRatio href="#templates" className="-rotate-1" />
+          <StickerNoCapPdf href="#how-it-works" className="rotate-2" />
+          <StickerHiredBolt href="#jobs" className="-rotate-2" />
+          <StickerRizzBolt href="#app-download" className="rotate-1" />
         </div>
 
         {/* Feature Highlights Pills — Hyperlinked */}
@@ -619,46 +449,65 @@ export const LandingPage: React.FC<Props> = ({
       {/* TEMPLATES SHOWCASE SECTION */}
       <section id="templates" className="px-4 sm:px-6 py-16 bg-black border-t border-zinc-800/80">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <a href="#templates" className="text-xs font-bold uppercase tracking-wider text-cyan-400 hover:text-cyan-300 transition">
                   Curated Resume Gallery
                 </a>
                 <a href="#templates" className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
-                  20 ATS-Optimized Designs
+                  {TEMPLATE_CATALOG.length} ATS-Optimized Designs
                 </a>
                 <StickerAuraStamp
                   href="#jobs"
-                  label="20 AESTHETIC DROPS"
+                  label={`${TEMPLATE_CATALOG.length} AESTHETIC DROPS`}
                   title="Jump to Role Presets"
                   className="rotate-2 scale-90"
                 />
+                <StickerZeroFlop
+                  href="#templates"
+                  title="55+ ATS Templates Ready"
+                  className="-rotate-2 scale-90"
+                />
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">
-                Choose Your Template & Start Editing
+                Choose From {TEMPLATE_CATALOG.length} Job-Specific Templates
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-xl">
-                Every template is structured with semantic HTML headings, readable typography, and strict linear reading orders so automated bots never skip your achievements.
+                Every template is structured with semantic HTML headings, readable typography, and strict linear reading orders for tech, finance, healthcare, legal, trades, creative, and academic roles.
               </p>
             </div>
 
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800 self-start">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
-                    selectedCategory === cat
-                      ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow'
-                      : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="flex flex-col sm:items-end gap-2.5">
+              {/* Search Box */}
+              <div className="relative w-full sm:w-72">
+                <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={templateSearch}
+                  onChange={(e) => setTemplateSearch(e.target.value)}
+                  placeholder="Search templates (e.g. Nurse, DevOps, CPA, Trades)..."
+                  className="w-full pl-8 pr-3 py-2 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-cyan-400 transition"
+                />
+              </div>
+
+              {/* Category Filter Pills */}
+              <div className="flex flex-wrap gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800 self-start">
+                {TEMPLATE_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition ${
+                      selectedCategory === cat
+                        ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -689,7 +538,7 @@ export const LandingPage: React.FC<Props> = ({
                     </a>
                     <a
                       href="#scanner-demo"
-                      className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/25 hover:bg-lime-400/20 transition"
+                      className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-lime-400/10 text-lime-300 border border-lime-400/25 hover:bg-lime-400/20 transition shrink-0"
                     >
                       {tmpl.score}
                     </a>
@@ -728,6 +577,11 @@ export const LandingPage: React.FC<Props> = ({
                 </button>
               </div>
             ))}
+            {filteredTemplates.length === 0 && (
+              <div className="col-span-full py-12 text-center text-sm text-zinc-500 border border-dashed border-zinc-800 rounded-2xl">
+                No templates matched "{templateSearch}". Try another keyword or click <button type="button" onClick={() => { setTemplateSearch(''); setSelectedCategory('All'); }} className="text-cyan-400 underline ml-1">Show All {TEMPLATE_CATALOG.length}</button>.
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -736,9 +590,20 @@ export const LandingPage: React.FC<Props> = ({
       <section id="scanner-demo" className="px-4 sm:px-6 py-16 border-t border-zinc-800/80 bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-              Interactive ATS Algorithm Demo
-            </span>
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+              <a href="#scanner-demo" className="text-xs font-bold uppercase tracking-wider text-cyan-400 hover:text-cyan-300 transition">
+                Interactive ATS Algorithm Demo
+              </a>
+              <StickerRecruiterApproved
+                href="#studio"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onStartBuilding();
+                }}
+                title="Open Live ATS Scanner in Studio"
+                className="rotate-2 scale-90"
+              />
+            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
               See How ATS Scanners Parse Your Resume
             </h2>
@@ -831,9 +696,16 @@ export const LandingPage: React.FC<Props> = ({
       <section id="jobs" className="px-4 sm:px-6 py-16 border-t border-zinc-800/80 bg-black">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-              Pre-Loaded Industry Presets
-            </span>
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+              <a href="#jobs" className="text-xs font-bold uppercase tracking-wider text-cyan-400 hover:text-cyan-300 transition">
+                Pre-Loaded Industry Presets
+              </a>
+              <StickerLockedIn
+                href="#templates"
+                title="Jump to 55 Templates"
+                className="-rotate-2 scale-90"
+              />
+            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
               Select Your Role to Get Started Instantly
             </h2>
@@ -943,7 +815,7 @@ export const LandingPage: React.FC<Props> = ({
       <section id="app-download" className="px-4 sm:px-6 py-16 border-t border-zinc-800/80 bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
               <a href="#app-download" className="text-xs font-bold uppercase tracking-wider text-cyan-400 hover:text-cyan-300 transition">
                 Desktop & Mobile App Experience
               </a>
@@ -958,6 +830,17 @@ export const LandingPage: React.FC<Props> = ({
                 label="INSTALL AS APP"
                 title="Install AuraCV App"
                 className="-rotate-2 scale-90"
+              />
+              <StickerRizzBolt
+                href="#app-download"
+                onClick={(e) => {
+                  if (onPromptInstall) {
+                    e.preventDefault();
+                    onPromptInstall();
+                  }
+                }}
+                title="Launch Standalone PWA"
+                className="rotate-2 scale-90"
               />
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
@@ -1129,7 +1012,12 @@ export const LandingPage: React.FC<Props> = ({
       {/* FINAL CALL TO ACTION */}
       <section className="px-6 py-16 text-center border-t border-zinc-800/80 bg-black relative overflow-hidden">
         <div className="max-w-2xl mx-auto space-y-4 relative z-10">
-          <div className="flex justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <StickerPixelHeart
+              href="#templates"
+              title="Browse 55 Templates"
+              className="w-9 h-9"
+            />
             <StickerMainCharacter
               href="#studio"
               onClick={(e) => {
@@ -1138,6 +1026,11 @@ export const LandingPage: React.FC<Props> = ({
               }}
               title="Open AuraCV Studio"
               className="-rotate-2 scale-90"
+            />
+            <StickerAuraCoin
+              href="#scanner-demo"
+              title="100% ATS Compliant"
+              className="w-10 h-10"
             />
           </div>
           <h2 className="text-3xl font-extrabold text-white">

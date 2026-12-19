@@ -1,7 +1,7 @@
 {
   "name": "AuraCV — ATS-Optimized Resume Studio",
   "short_name": "AuraCV",
-  "description": "Build 100% ATS-optimized resumes with pure black dark-mode studio, 20 templates, and zero-border vector PDFs.",
+  "description": "Build 100% ATS-optimized resumes with pure black dark-mode studio, 55 templates, and zero-border vector PDFs.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

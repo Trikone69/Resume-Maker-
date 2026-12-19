@@ -1,154 +1,12 @@
-import React from 'react';
-import { ResumeCustomization, TemplateId, FontFamily, FontSize, MarginSize, PaperSize } from '../../types/resume';
-import { Palette, Type, Layout, Sliders, Check, FileCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { ResumeCustomization, FontFamily, FontSize, MarginSize, PaperSize } from '../../types/resume';
+import { TEMPLATE_CATALOG, TEMPLATE_CATEGORIES, TemplateCategory } from '../../data/templateCatalog';
+import { Palette, Type, Layout, Sliders, Check, FileCheck, Search } from 'lucide-react';
 
 interface Props {
   customization: ResumeCustomization;
   onChange: (updated: ResumeCustomization) => void;
 }
-
-const TEMPLATES: { id: TemplateId; name: string; tag: string; description: string; score: string }[] = [
-  {
-    id: 'ats-classic',
-    name: 'ATS Classic',
-    tag: 'Highest ATS Compatibility',
-    description: 'Traditional single-column layout. High contrast, standard headers, universally parsed by all ATS platforms.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'federal-usajobs',
-    name: 'Federal Government & USAJOBS',
-    tag: 'OPM & Federal Standard',
-    description: 'Official federal format with GS Series, Security Clearance, hours per week, supervisor contacts, and KSA competencies.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'cybersecurity-infosec',
-    name: 'Cybersecurity & SOC Defense',
-    tag: 'Infosec & SOC Lead',
-    description: 'Designed for cybersecurity engineers and analysts with SIEM tooling matrix, threat defense callouts, and security certs.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'data-ai-scientist',
-    name: 'Data Science & AI / ML Specialist',
-    tag: 'ML & Big Data',
-    description: 'Highlights machine learning models, statistical evaluation metrics, big data pipelines, and Kaggle/research benchmarks.',
-    score: '98% ATS Friendly'
-  },
-  {
-    id: 'entry-internship',
-    name: 'Early Career & Campus Graduate',
-    tag: 'Students & Interns',
-    description: 'Optimized for campus recruitment, internships, and new grads with education, capstone projects, and coursework upfront.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'executive-board',
-    name: 'C-Suite & Board of Directors',
-    tag: 'CEO & Advisory Board',
-    description: 'Prestige corporate leadership format highlighting enterprise governance, P&L ownership, M&A transactions, and shareholder return.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'ivy-league',
-    name: 'Ivy League & Academic',
-    tag: 'Academic & Research CV',
-    description: 'Prestigious Harvard / Oxford format with classic serif typography, formal academic credentials, grants, and publications.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'tech-lead',
-    name: 'Tech Lead & Architect',
-    tag: 'Staff / Principal / Cloud',
-    description: 'Engineered for senior developers & architects with architecture highlights, tech stack matrix, and scale metrics.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'startup-founder',
-    name: 'Startup Founder & PM',
-    tag: 'Product & Leadership',
-    description: 'High-impact product management & entrepreneurial resume focused on traction, revenue scale, and roadmap delivery.',
-    score: '98% ATS Friendly'
-  },
-  {
-    id: 'modern-sidebar',
-    name: 'Modern Sidebar Hybrid',
-    tag: 'Contemporary Dual-Tone',
-    description: 'Sleek left meta rail for skills & education with linear ATS DOM reading order to ensure 100% crawler compatibility.',
-    score: '97% ATS Friendly'
-  },
-  {
-    id: 'minimalist-bold',
-    name: 'Minimalist Bold',
-    tag: 'Swiss Typographic',
-    description: 'Stark high-contrast black typography, strong geometric dividers, and spacious distraction-free layout.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'finance-corporate',
-    name: 'Corporate & Finance',
-    tag: 'Banking & Investment',
-    description: 'Crisp borders, high data density, structured deals and financial metrics alignment.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'legal-consulting',
-    name: 'Legal & Consulting',
-    tag: 'Attorneys & Counsel',
-    description: 'Prestigious Garamond serif, formal case representations, bar admissions, and litigation history.',
-    score: '99% ATS Friendly'
-  },
-  {
-    id: 'medical-clinical',
-    name: 'Medical & Healthcare',
-    tag: 'Nursing & Clinical',
-    description: 'Prominent board certifications, state licensure, unit telemetry, and patient ratio indicators.',
-    score: '98% ATS Friendly'
-  },
-  {
-    id: 'technical-grid',
-    name: 'Technical / Developer',
-    tag: 'Engineers & DevOps',
-    description: 'Monospace code accents with structured skills matrix and highlighted project repositories.',
-    score: '98% ATS Friendly'
-  },
-  {
-    id: 'nordic-clean',
-    name: 'Nordic Minimalist',
-    tag: 'Modern Scandinavian',
-    description: 'Spacious high-legibility layout, clean divider accents, and modern typography hierarchy.',
-    score: '97% ATS Friendly'
-  },
-  {
-    id: 'executive',
-    name: 'Executive Leadership',
-    tag: 'Directors & VP Level',
-    description: 'Refined serif typography with double-line dividers and centered prestige styling.',
-    score: '97% ATS Friendly'
-  },
-  {
-    id: 'modern-clean',
-    name: 'Modern Clean',
-    tag: 'Tech & Startup Favorite',
-    description: 'Clean modern look with subtle colored side borders, pill tags, and sleek section dividers.',
-    score: '96% ATS Friendly'
-  },
-  {
-    id: 'creative-minimal',
-    name: 'Creative & Growth',
-    tag: 'Marketing & Design',
-    description: 'Stylish left accent bar, portfolio link badges, and modern project showcases.',
-    score: '95% ATS Friendly'
-  },
-  {
-    id: 'elegant-compact',
-    name: 'Elegant Compact',
-    tag: 'Dense 1-Page Layout',
-    description: 'Clean two-column semantic layout designed to maximize space while preserving linear ATS reading order.',
-    score: '92% ATS Friendly'
-  }
-];
 
 const FONTS: { id: FontFamily; name: string; preview: string; fontClass: string }[] = [
   { id: 'inter', name: 'Inter', preview: 'Clean modern sans-serif', fontClass: 'font-sans' },
@@ -169,21 +27,65 @@ const COLOR_PRESETS = [
 ];
 
 export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCat, setSelectedCat] = useState<TemplateCategory>('All');
+
   const updateCustomization = (field: keyof ResumeCustomization, value: any) => {
     onChange({ ...customization, [field]: value });
   };
+
+  const filteredTemplates = TEMPLATE_CATALOG.filter((tmpl) => {
+    const matchesCat = selectedCat === 'All' || tmpl.cat === selectedCat;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      tmpl.name.toLowerCase().includes(q) ||
+      tmpl.tag.toLowerCase().includes(q) ||
+      tmpl.cat.toLowerCase().includes(q) ||
+      tmpl.desc.toLowerCase().includes(q);
+    return matchesCat && matchesQuery;
+  });
 
   return (
     <div className="space-y-6">
       {/* Template Selection */}
       <div>
-        <div className="flex items-center justify-between mb-2.5">
-          <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-            <Layout className="w-3.5 h-3.5 text-sky-400" /> Choose Resume Template ({TEMPLATES.length} ATS Designs)
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+          <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
+            <Layout className="w-3.5 h-3.5 text-cyan-400" /> Choose Resume Template ({TEMPLATE_CATALOG.length} ATS Designs)
           </label>
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search role (e.g. DevOps, Nurse, CPA)..."
+              className="pl-8 pr-3 py-1.5 text-xs bg-black border border-zinc-800 rounded-lg text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500 w-full sm:w-56"
+            />
+          </div>
         </div>
+
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap gap-1 mb-3">
+          {TEMPLATE_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCat(cat)}
+              className={`px-2 py-1 text-[10.5px] font-semibold rounded-md border transition ${
+                selectedCat === cat
+                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50'
+                  : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-zinc-200'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto pr-1">
-          {TEMPLATES.map((tmpl) => {
+          {filteredTemplates.map((tmpl) => {
             const isSelected = customization.template === tmpl.id;
             return (
               <div
@@ -191,32 +93,37 @@ export const TemplateSettingsForm: React.FC<Props> = ({ customization, onChange 
                 onClick={() => updateCustomization('template', tmpl.id)}
                 className={`relative p-3.5 rounded-xl border-2 cursor-pointer transition flex flex-col justify-between ${
                   isSelected
-                    ? 'border-sky-500 bg-sky-950/40 shadow-md ring-1 ring-sky-500'
-                    : 'border-zinc-800 bg-zinc-900/80 hover:border-slate-600 hover:bg-zinc-900'
+                    ? 'border-cyan-500 bg-cyan-950/30 shadow-md ring-1 ring-cyan-500'
+                    : 'border-zinc-800 bg-zinc-900/80 hover:border-zinc-600 hover:bg-zinc-900'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-sm text-slate-100">{tmpl.name}</span>
+                    <span className="font-bold text-sm text-zinc-100">{tmpl.name}</span>
                     {isSelected && (
-                      <span className="w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center">
+                      <span className="w-5 h-5 rounded-full bg-cyan-500 text-black flex items-center justify-center shrink-0">
                         <Check className="w-3.5 h-3.5" />
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-900 text-sky-300 border border-zinc-800 inline-block mb-1.5">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-900 text-cyan-300 border border-zinc-800 inline-block mb-1.5">
                     {tmpl.tag}
                   </span>
-                  <p className="text-xs text-slate-400 leading-relaxed mb-2">
-                    {tmpl.description}
+                  <p className="text-xs text-zinc-400 leading-relaxed mb-2">
+                    {tmpl.desc}
                   </p>
                 </div>
-                <div className="text-[10.5px] font-semibold text-emerald-400 flex items-center gap-1 pt-1.5 border-t border-zinc-800/50">
+                <div className="text-[10.5px] font-semibold text-lime-400 flex items-center gap-1 pt-1.5 border-t border-zinc-800/50">
                   <FileCheck className="w-3 h-3" /> {tmpl.score}
                 </div>
               </div>
             );
           })}
+          {filteredTemplates.length === 0 && (
+            <div className="col-span-full py-8 text-center text-xs text-zinc-500">
+              No templates match "{searchQuery}". Try clearing the search filter.
+            </div>
+          )}
         </div>
       </div>
 

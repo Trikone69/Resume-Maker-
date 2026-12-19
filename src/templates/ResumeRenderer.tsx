@@ -20,6 +20,8 @@ import { CybersecurityInfosec } from './CybersecurityInfosec';
 import { DataAIScientist } from './DataAIScientist';
 import { EntryInternship } from './EntryInternship';
 import { ExecutiveBoard } from './ExecutiveBoard';
+import { IndustryTemplate } from './IndustryTemplate';
+import { TEMPLATE_CATALOG } from '../data/templateCatalog';
 
 interface Props {
   data: ResumeData;
@@ -72,8 +74,21 @@ export const ResumeRenderer: React.FC<Props> = ({ data, scale = 1, handlers, isE
       case 'elegant-compact':
         return <ElegantCompact data={data} />;
       case 'ats-classic':
-      default:
         return <ATSClassic data={data} handlers={handlers} isEditable={isEditable} />;
+      default: {
+        const catalogEntry = TEMPLATE_CATALOG.find((t) => t.id === template);
+        if (catalogEntry?.variantConfig) {
+          return (
+            <IndustryTemplate
+              data={data}
+              config={catalogEntry.variantConfig}
+              handlers={handlers}
+              isEditable={isEditable}
+            />
+          );
+        }
+        return <ATSClassic data={data} handlers={handlers} isEditable={isEditable} />;
+      }
     }
   };
 

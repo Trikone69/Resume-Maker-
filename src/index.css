@@ -154,6 +154,11 @@
   50% { transform: rotate(18deg) scale(1.16); filter: drop-shadow(0 0 16px rgba(163, 230, 53, 0.75)); }
 }
 
+@keyframes stickerPop {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(3deg); }
+  50% { transform: translate3d(0, -6px, 0) scale(1.08) rotate(-3deg); }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.15s ease-out forwards;
 }
@@ -172,4 +177,8 @@
 
 .animate-star-twinkle {
   animation: starTwinkle 3.6s ease-in-out infinite;
+}
+
+.animate-sticker-pop {
+  animation: stickerPop 3.2s ease-in-out infinite;
 }
