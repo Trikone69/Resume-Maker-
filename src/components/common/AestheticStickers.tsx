@@ -298,3 +298,86 @@ export const StickerAuraStamp: React.FC<StickerProps & { label?: string }> = ({
     <span>{label}</span>
   </StickerWrap>
 );
+
+export const StickerNoLies: React.FC<StickerProps> = (props) => (
+  <StickerWrap
+    {...props}
+    baseClass="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-violet-500 text-white font-black text-[11px] tracking-tight uppercase border-2 border-white shadow-[0_8px_24px_rgba(139,92,246,0.45)] select-none transition-transform duration-300 hover:scale-110 hover:rotate-0 animate-sticker-pop"
+  >
+    <span>💯</span>
+    <span>70+ TEMPLATES</span>
+  </StickerWrap>
+);
+
+export const StickerBigBrain: React.FC<StickerProps> = (props) => (
+  <StickerWrap
+    {...props}
+    baseClass="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black text-lime-300 font-black text-[11px] tracking-wider uppercase border-2 border-lime-400 shadow-[4px_4px_0px_#a3e635] select-none transition-transform duration-300 hover:scale-110 hover:rotate-0 animate-sticker-wiggle"
+  >
+    <span>🧠</span>
+    <span>BIG BRAIN CV</span>
+  </StickerWrap>
+);
+
+export const StickerOfferSzn: React.FC<StickerProps> = (props) => (
+  <StickerWrap
+    {...props}
+    baseClass="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 text-black font-black text-[11px] tracking-tight uppercase border-2 border-white shadow-[0_8px_24px_rgba(251,146,60,0.42)] select-none transition-transform duration-300 hover:scale-110 hover:rotate-0 animate-sticker-pop"
+  >
+    <span>🚀</span>
+    <span>OFFER SZN</span>
+  </StickerWrap>
+);
+
+export const StickerVibeCheck: React.FC<StickerProps> = (props) => (
+  <StickerWrap
+    {...props}
+    baseClass="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-cyan-300 text-black font-black text-[11px] tracking-wide uppercase border-2 border-black ring-2 ring-white shadow-[4px_4px_0px_#ec4899] select-none transition-transform duration-300 hover:scale-110 hover:rotate-0 animate-sticker-wiggle"
+  >
+    <span>✅</span>
+    <span>VIBE CHECK PASSED</span>
+  </StickerWrap>
+);
+
+export const StickerChromeGlobe: React.FC<StickerProps> = ({
+  className = '',
+  href,
+  onClick,
+  title
+}) => {
+  const svg = (
+    <svg
+      viewBox="0 0 72 72"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full h-full drop-shadow-[0_6px_18px_rgba(34,211,238,0.48)]"
+    >
+      <defs>
+        <linearGradient id="globeGrad" x1="6" y1="6" x2="66" y2="66" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#22d3ee" />
+          <stop offset="50%" stopColor="#c084fc" />
+          <stop offset="100%" stopColor="#a3e635" />
+        </linearGradient>
+      </defs>
+      <circle cx="36" cy="36" r="28" fill="#09090b" stroke="url(#globeGrad)" strokeWidth="4" />
+      <ellipse cx="36" cy="36" rx="13" ry="28" stroke="url(#globeGrad)" strokeWidth="2.5" />
+      <line x1="8" y1="36" x2="64" y2="36" stroke="#ffffff" strokeWidth="2.2" />
+      <line x1="12" y1="22" x2="60" y2="22" stroke="#a1a1aa" strokeWidth="1.6" />
+      <line x1="12" y1="50" x2="60" y2="50" stroke="#a1a1aa" strokeWidth="1.6" />
+    </svg>
+  );
+
+  const classes = `inline-block select-none transition-transform duration-300 hover:scale-125 animate-star-twinkle cursor-pointer ${className}`;
+  if (href) {
+    return (
+      <a href={href} onClick={onClick} title={title} className={classes}>
+        {svg}
+      </a>
+    );
+  }
+  return (
+    <div onClick={onClick} title={title} className={classes}>
+      {svg}
+    </div>
+  );
+};

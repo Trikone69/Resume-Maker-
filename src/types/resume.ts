@@ -131,7 +131,22 @@ export type TemplateId =
   | 'retail-customer-success'
   | 'trades-electrical-hvac'
   | 'aviation-pilot-logistics'
-  | 'freelance-consultant';
+  | 'freelance-consultant'
+  | 'mechanical-engineer'
+  | 'civil-structural-engineer'
+  | 'aerospace-defense-engineer'
+  | 'chemical-materials-engineer'
+  | 'architecture-interior-design'
+  | 'ecommerce-shopify-lead'
+  | 'music-audio-producer'
+  | 'psychologist-therapist'
+  | 'veterinary-animal-care'
+  | 'paralegal-legal-assistant'
+  | 'first-responder-law-enforcement'
+  | 'event-planner-producer'
+  | 'fashion-stylist-merchandising'
+  | 'flight-attendant-cabin-crew'
+  | 'high-school-first-job';
 
 export type FontFamily = 
   | 'inter' 

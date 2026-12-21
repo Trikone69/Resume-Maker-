@@ -16,7 +16,12 @@ import {
   StickerY2KChromeStar,
   StickerPixelHeart,
   StickerAuraCoin,
-  StickerAuraStamp
+  StickerAuraStamp,
+  StickerNoLies,
+  StickerBigBrain,
+  StickerOfferSzn,
+  StickerVibeCheck,
+  StickerChromeGlobe
 } from '../common/AestheticStickers';
 import {
   ShieldCheck,
@@ -384,9 +389,13 @@ export const LandingPage: React.FC<Props> = ({
         <div className="mt-8 flex lg:hidden flex-wrap justify-center items-center gap-2.5">
           <StickerAtsPass href="#scanner-demo" className="-rotate-2" />
           <StickerMainCharacter href="#templates" className="rotate-2" />
-          <StickerZeroFlop href="#templates" className="-rotate-2" />
-          <StickerLockedIn href="#jobs" className="rotate-1" />
-          <StickerSlayRatio href="#templates" className="-rotate-1" />
+          <StickerNoLies href="#templates" className="-rotate-1" />
+          <StickerZeroFlop href="#templates" className="rotate-2" />
+          <StickerLockedIn href="#jobs" className="-rotate-1" />
+          <StickerBigBrain href="#scanner-demo" className="rotate-1" />
+          <StickerSlayRatio href="#templates" className="-rotate-2" />
+          <StickerOfferSzn href="#jobs" className="rotate-2" />
+          <StickerVibeCheck href="#how-it-works" className="-rotate-1" />
           <StickerNoCapPdf href="#how-it-works" className="rotate-2" />
           <StickerHiredBolt href="#jobs" className="-rotate-2" />
           <StickerRizzBolt href="#app-download" className="rotate-1" />
@@ -466,8 +475,13 @@ export const LandingPage: React.FC<Props> = ({
                 />
                 <StickerZeroFlop
                   href="#templates"
-                  title="55+ ATS Templates Ready"
+                  title="70 ATS Templates Ready"
                   className="-rotate-2 scale-90"
+                />
+                <StickerNoLies
+                  href="#templates"
+                  title="70 Job-Specific Templates"
+                  className="rotate-1 scale-90"
                 />
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">
@@ -603,6 +617,11 @@ export const LandingPage: React.FC<Props> = ({
                 title="Open Live ATS Scanner in Studio"
                 className="rotate-2 scale-90"
               />
+              <StickerBigBrain
+                href="#scanner-demo"
+                title="Smart Keyword Analysis"
+                className="-rotate-1 scale-90"
+              />
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
               See How ATS Scanners Parse Your Resume
@@ -702,8 +721,13 @@ export const LandingPage: React.FC<Props> = ({
               </a>
               <StickerLockedIn
                 href="#templates"
-                title="Jump to 55 Templates"
+                title="Jump to 70 Templates"
                 className="-rotate-2 scale-90"
+              />
+              <StickerOfferSzn
+                href="#jobs"
+                title="Pick a Role & Get Interviews"
+                className="rotate-2 scale-90"
               />
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
@@ -1015,8 +1039,13 @@ export const LandingPage: React.FC<Props> = ({
           <div className="flex flex-wrap items-center justify-center gap-3">
             <StickerPixelHeart
               href="#templates"
-              title="Browse 55 Templates"
+              title="Browse 70 Templates"
               className="w-9 h-9"
+            />
+            <StickerVibeCheck
+              href="#how-it-works"
+              title="ATS Vibe Check Passed"
+              className="-rotate-2 scale-90"
             />
             <StickerMainCharacter
               href="#studio"
@@ -1025,7 +1054,12 @@ export const LandingPage: React.FC<Props> = ({
                 onStartBuilding();
               }}
               title="Open AuraCV Studio"
-              className="-rotate-2 scale-90"
+              className="rotate-1 scale-90"
+            />
+            <StickerChromeGlobe
+              href="#app-download"
+              title="Install Worldwide PWA App"
+              className="w-9 h-9"
             />
             <StickerAuraCoin
               href="#scanner-demo"

@@ -1024,5 +1024,327 @@ export const TEMPLATE_CATALOG: TemplateCatalogItem[] = [
       certsLabel: 'Advisory Credentials & Affiliations',
       titlePlaceholder: 'Fractional Strategy & Operations Consultant'
     }
+  },
+  {
+    id: 'mechanical-engineer',
+    name: 'Mechanical & CAD Design Engineer',
+    cat: 'Trades & Ops',
+    tag: 'SolidWorks / GD&T / FEA',
+    score: '99% ATS Friendly',
+    desc: 'Built for mechanical engineers showcasing CAD assemblies, FEA/CFD simulations, DFMA cost reductions, and PE licensure.',
+    color: '#0f766e',
+    badge: 'Mechanical Eng',
+    features: ['CAD / FEA tooling matrix', 'DFMA & yield metrics', 'PE / FE licensure ready'],
+    variantConfig: {
+      layout: 'minimal-grid',
+      defaultAccent: '#0f766e',
+      summaryLabel: 'Mechanical Engineering & Design Summary',
+      skillsLabel: 'CAD / CAE, GD&T, Manufacturing & Testing Stack',
+      experienceLabel: 'Mechanical Engineering & R&D Experience',
+      projectsLabel: 'Prototypes, Assemblies & Patent Filings',
+      certsLabel: 'PE / FE License & Engineering Credentials',
+      titlePlaceholder: 'Senior Mechanical Design Engineer (PE)'
+    }
+  },
+  {
+    id: 'civil-structural-engineer',
+    name: 'Civil & Structural Engineer',
+    cat: 'Trades & Ops',
+    tag: 'AutoCAD / Revit / PE',
+    score: '99% ATS Friendly',
+    desc: 'Structured for civil, structural, and geotechnical engineers emphasizing infrastructure projects, code compliance, and PE stamps.',
+    color: '#475569',
+    badge: 'Civil & Structural',
+    features: ['PE license upfront', 'Project budget & scale', 'ASCE / IBC code mastery'],
+    variantConfig: {
+      layout: 'classic-bar',
+      defaultAccent: '#475569',
+      summaryLabel: 'Civil & Structural Engineering Qualifications',
+      skillsLabel: 'Structural Analysis, BIM / CAD, Codes & Site Ops',
+      experienceLabel: 'Infrastructure & Structural Engineering Experience',
+      projectsLabel: 'Major Bridges, Buildings & Municipal Projects',
+      certsLabel: 'PE / SE Licensure & LEED Certifications',
+      certsFirst: true,
+      titlePlaceholder: 'Lead Structural Engineer (PE, SE)'
+    }
+  },
+  {
+    id: 'aerospace-defense-engineer',
+    name: 'Aerospace & Defense Systems',
+    cat: 'Tech',
+    tag: 'Propulsion / Avionics / Clearance',
+    score: '99% ATS Friendly',
+    desc: 'Engineered for aerospace, propulsion, and defense engineers highlighting DO-178C, systems safety, and clearance eligibility.',
+    color: '#1e3a8a',
+    badge: 'Aerospace',
+    features: ['Security clearance callout', 'Mission-critical testing', 'DO-178C / AS9100 ready'],
+    variantConfig: {
+      layout: 'mono-tech',
+      defaultAccent: '#1e3a8a',
+      summaryLabel: 'Aerospace Systems & Clearance Summary',
+      skillsLabel: 'Flight Systems, Simulation, Standards & Verification',
+      experienceLabel: 'Aerospace & Defense Engineering Experience',
+      projectsLabel: 'Launch Vehicles, Avionics & Flight Test Programs',
+      certsLabel: 'Clearance Status & Engineering Credentials',
+      certsFirst: true,
+      titlePlaceholder: 'Senior Aerospace Systems Engineer'
+    }
+  },
+  {
+    id: 'chemical-materials-engineer',
+    name: 'Chemical & Materials Scientist',
+    cat: 'Healthcare',
+    tag: 'Process / Polymers / Lab',
+    score: '99% ATS Friendly',
+    desc: 'Tailored for chemical, process, and materials engineers focusing on plant yield, scale-up safety, and characterization tools.',
+    color: '#0e7490',
+    badge: 'ChemE & Materials',
+    features: ['Process yield & safety KPIs', 'Pilot-to-plant scale-up', 'Lab instrumentation grid'],
+    variantConfig: {
+      layout: 'minimal-grid',
+      defaultAccent: '#0e7490',
+      summaryLabel: 'Chemical & Process Engineering Profile',
+      skillsLabel: 'Process Modeling, Characterization, Safety & Materials',
+      experienceLabel: 'Process Engineering & Laboratory Experience',
+      projectsLabel: 'Scale-Up Projects, Formulations & Patents',
+      certsLabel: 'OSHA PSM, Six Sigma & Safety Credentials',
+      titlePlaceholder: 'Process & Materials Engineering Lead'
+    }
+  },
+  {
+    id: 'architecture-interior-design',
+    name: 'Architect & Interior Designer',
+    cat: 'Design',
+    tag: 'Revit / Rhino / AIA',
+    score: '98% ATS Friendly',
+    desc: 'Refined editorial layout for architects and interior designers keeping portfolio links and AIA/NCIDQ credentials crystal clear.',
+    color: '#27272a',
+    badge: 'Architecture',
+    features: ['AIA / NCIDQ credentials', 'BIM & Revit software stack', 'Portfolio & sq. ft. scope'],
+    variantConfig: {
+      layout: 'serif-prestige',
+      defaultAccent: '#27272a',
+      summaryLabel: 'Architectural Practice & Design Vision',
+      skillsLabel: 'BIM / CAD, Rendering, Sustainability & Code Compliance',
+      experienceLabel: 'Architectural & Interior Design Experience',
+      projectsLabel: 'Built Works, Competitions & Masterplans',
+      certsLabel: 'AIA Licensure, LEED AP & NCIDQ Credentials',
+      titlePlaceholder: 'Licensed Project Architect (AIA, LEED AP)'
+    }
+  },
+  {
+    id: 'ecommerce-shopify-lead',
+    name: 'E-Commerce & DTC Growth Lead',
+    cat: 'Business',
+    tag: 'Shopify / CRO / Retention',
+    score: '98% ATS Friendly',
+    desc: 'Tailored for Shopify operators, marketplace managers, and DTC leads highlighting GMV, conversion rate, and email/SMS LTV.',
+    color: '#16a34a',
+    badge: 'DTC & E-Comm',
+    features: ['GMV & AOV growth KPIs', 'Klaviyo / Meta / CRO stack', 'Marketplace scaling wins'],
+    variantConfig: {
+      layout: 'modern-accent',
+      defaultAccent: '#16a34a',
+      summaryLabel: 'E-Commerce Growth & Merchandising Profile',
+      skillsLabel: 'Storefront Ops, CRO, Retention, Paid & Analytics',
+      experienceLabel: 'DTC & E-Commerce Leadership Experience',
+      projectsLabel: 'Store Launches & Peak-Season Campaigns',
+      certsLabel: 'Shopify, Klaviyo & Analytics Certifications',
+      titlePlaceholder: 'Director of E-Commerce & DTC Growth'
+    }
+  },
+  {
+    id: 'music-audio-producer',
+    name: 'Audio Engineer & Music Producer',
+    cat: 'Design',
+    tag: 'Mixing / Dolby Atmos / Sync',
+    score: '97% ATS Friendly',
+    desc: 'Sleek text-parseable resume for sound designers, mixing engineers, and producers showcasing credits, streams, and DAW mastery.',
+    color: '#9333ea',
+    badge: 'Audio & Music',
+    features: ['Discography & credits', 'DAW & hardware console list', 'Streaming & sync links'],
+    variantConfig: {
+      layout: 'modern-accent',
+      defaultAccent: '#9333ea',
+      summaryLabel: 'Audio Production & Sound Design Profile',
+      skillsLabel: 'DAWs, Mixing/Mastering, Spatial Audio & Studio Gear',
+      experienceLabel: 'Studio, Live Sound & Production Experience',
+      projectsLabel: 'Selected Releases, Film Scores & Sync Credits',
+      certsLabel: 'Awards, Guild Credits & Certifications',
+      titlePlaceholder: 'Lead Audio Engineer & Music Producer'
+    }
+  },
+  {
+    id: 'psychologist-therapist',
+    name: 'Psychologist & Licensed Therapist',
+    cat: 'Healthcare',
+    tag: 'LPC / LCSW / CBT',
+    score: '99% ATS Friendly',
+    desc: 'Warm, structured clinical resume for counselors, psychologists, and social workers with state licensure and modalities upfront.',
+    color: '#0d9488',
+    badge: 'Mental Health',
+    features: ['Licensure & NPI upfront', 'CBT / DBT / EMDR modalities', 'Caseload & outcome focus'],
+    variantConfig: {
+      layout: 'classic-bar',
+      defaultAccent: '#0d9488',
+      summaryLabel: 'Clinical Practice & Therapeutic Approach',
+      skillsLabel: 'Modalities, Diagnostic Assessments, EHR & Ethics',
+      experienceLabel: 'Clinical Therapy & Counseling Experience',
+      projectsLabel: 'Group Programs, Workshops & Research',
+      certsLabel: 'State Licensure, Board Certs & Trainings',
+      certsFirst: true,
+      titlePlaceholder: 'Licensed Clinical Psychologist / LCSW'
+    }
+  },
+  {
+    id: 'veterinary-animal-care',
+    name: 'Veterinarian & Animal Care Lead',
+    cat: 'Healthcare',
+    tag: 'DVM / Vet Tech / Surgery',
+    score: '99% ATS Friendly',
+    desc: 'Clean clinical format for DVMs, veterinary technicians, and shelter directors highlighting licensure, procedures, and client care.',
+    color: '#059669',
+    badge: 'Veterinary',
+    features: ['DVM / CVT license upfront', 'Surgical & triage metrics', 'Client education focus'],
+    variantConfig: {
+      layout: 'classic-bar',
+      defaultAccent: '#059669',
+      summaryLabel: 'Veterinary Medicine & Animal Welfare Profile',
+      skillsLabel: 'Diagnostics, Surgery, Anesthesia & Practice Software',
+      experienceLabel: 'Clinical Veterinary & Hospital Experience',
+      projectsLabel: 'Clinic Protocols & Community Outreach',
+      certsLabel: 'State Licensure, DEA & Fear Free Certifications',
+      certsFirst: true,
+      titlePlaceholder: 'Associate Veterinarian (DVM)'
+    }
+  },
+  {
+    id: 'paralegal-legal-assistant',
+    name: 'Paralegal & Legal Operations',
+    cat: 'Legal & Gov',
+    tag: 'Discovery / CLM / Docket',
+    score: '99% ATS Friendly',
+    desc: 'Precision-formatted layout for paralegals, contract managers, and legal ops specialists highlighting e-discovery and filings.',
+    color: '#334155',
+    badge: 'Paralegal',
+    features: ['E-Discovery & CLM tools', 'Case volume & filing speed', 'Notary / NALA creds'],
+    variantConfig: {
+      layout: 'serif-prestige',
+      defaultAccent: '#334155',
+      summaryLabel: 'Legal Support & Contract Operations Summary',
+      skillsLabel: 'Legal Research, E-Discovery, CLM & Court Filings',
+      experienceLabel: 'Paralegal & Legal Operations Experience',
+      projectsLabel: 'Major Trials, Closings & Compliance Audits',
+      certsLabel: 'Paralegal Certifications & Notary Commission',
+      titlePlaceholder: 'Senior Litigation Paralegal & Legal Ops'
+    }
+  },
+  {
+    id: 'first-responder-law-enforcement',
+    name: 'Public Safety, EMT & Law Enforcement',
+    cat: 'Legal & Gov',
+    tag: 'EMT / Paramedic / POST',
+    score: '99% ATS Friendly',
+    desc: 'High-clarity format for firefighters, paramedics, EMTs, and officers placing certifications, response records, and training first.',
+    color: '#b91c1c',
+    badge: 'Public Safety',
+    features: ['EMT / POST certs upfront', 'Incident command ICS', 'Clean service record'],
+    variantConfig: {
+      layout: 'classic-bar',
+      defaultAccent: '#b91c1c',
+      summaryLabel: 'Public Safety & Emergency Response Summary',
+      skillsLabel: 'Emergency Medicine, ICS, Tactics & Dispatch Systems',
+      experienceLabel: 'Service & Emergency Response Experience',
+      projectsLabel: 'Commendations, Drills & Community Programs',
+      certsLabel: 'State Licensure, NREMT, POST & ACLS Certs',
+      certsFirst: true,
+      titlePlaceholder: 'Paramedic / Fire Captain (NREMT-P)'
+    }
+  },
+  {
+    id: 'event-planner-producer',
+    name: 'Event Planner & Experiential Producer',
+    cat: 'Business',
+    tag: 'Conferences / Budgets / VIP',
+    score: '98% ATS Friendly',
+    desc: 'Organized high-impact format for corporate event planners and producers highlighting attendee scale, sponsor ROI, and budgets.',
+    color: '#db2777',
+    badge: 'Events & Live',
+    features: ['Budget & attendee scale', 'Sponsor revenue metrics', 'Vendor & AV management'],
+    variantConfig: {
+      layout: 'dual-header',
+      defaultAccent: '#db2777',
+      summaryLabel: 'Event Production & Experiential Strategy',
+      skillsLabel: 'Logistics, Vendor Negotiation, Run-of-Show & Event Tech',
+      experienceLabel: 'Event Management & Production Experience',
+      projectsLabel: 'Flagship Summits, Launches & Live Experiences',
+      certsLabel: 'CMP & Hospitality Credentials',
+      titlePlaceholder: 'Senior Event Producer & Experience Lead'
+    }
+  },
+  {
+    id: 'fashion-stylist-merchandising',
+    name: 'Fashion, Styling & Merchandising',
+    cat: 'Design',
+    tag: 'Buying / Editorial / Retail',
+    score: '97% ATS Friendly',
+    desc: 'Minimal, chic ATS-safe resume for fashion designers, buyers, and stylists balancing editorial taste with sell-through metrics.',
+    color: '#18181b',
+    badge: 'Fashion & Style',
+    features: ['Sell-through & margin KPIs', 'Editorial lookbook links', 'PLM & buying fluency'],
+    variantConfig: {
+      layout: 'serif-prestige',
+      defaultAccent: '#18181b',
+      summaryLabel: 'Fashion Direction & Merchandising Profile',
+      skillsLabel: 'Trend Forecasting, Assortment Planning, PLM & Styling',
+      experienceLabel: 'Fashion Design, Buying & Editorial Experience',
+      projectsLabel: 'Runway Collections, Lookbooks & Launches',
+      certsLabel: 'Press Features & Industry Awards',
+      titlePlaceholder: 'Fashion Buyer & Editorial Stylist'
+    }
+  },
+  {
+    id: 'flight-attendant-cabin-crew',
+    name: 'Flight Attendant & Cabin Crew',
+    cat: 'Trades & Ops',
+    tag: 'FAA / Hospitality / Safety',
+    score: '99% ATS Friendly',
+    desc: 'Crisp airline-ready resume for flight attendants and cabin crew emphasizing safety training, languages, and guest hospitality.',
+    color: '#0369a1',
+    badge: 'Cabin Crew',
+    features: ['Safety & FAA certs first', 'Language fluency callout', 'Service excellence focus'],
+    variantConfig: {
+      layout: 'dual-header',
+      defaultAccent: '#0369a1',
+      summaryLabel: 'Aviation Hospitality & Passenger Safety Profile',
+      skillsLabel: 'Safety Procedures, Languages, De-Escalation & Service',
+      experienceLabel: 'Cabin Crew & Guest Services Experience',
+      projectsLabel: 'In-Flight Recognition & Safety Commendations',
+      certsLabel: 'FAA Certification, CPR/AED & Passport Status',
+      certsFirst: true,
+      titlePlaceholder: 'International Flight Attendant / Purser'
+    }
+  },
+  {
+    id: 'high-school-first-job',
+    name: 'First Job & High School Resume',
+    cat: 'Academic',
+    tag: 'No Experience Needed',
+    score: '99% ATS Friendly',
+    desc: 'Confidence-boosting layout for teens, students, and career starters highlighting school clubs, volunteer hours, and reliability.',
+    color: '#10b981',
+    badge: 'First Job',
+    features: ['Education & activities first', 'Volunteer & sports leadership', 'Zero work history needed'],
+    variantConfig: {
+      layout: 'modern-accent',
+      defaultAccent: '#10b981',
+      summaryLabel: 'About Me & Career Goals',
+      skillsLabel: 'Strengths, Tech Tools, Languages & Availability',
+      experienceLabel: 'Volunteer Work, Babysitting & Part-Time Roles',
+      projectsLabel: 'School Clubs, Sports & Class Projects',
+      certsLabel: 'Honors, Awards & Certifications',
+      educationFirst: true,
+      titlePlaceholder: 'Student Applicant • Reliable & Fast Learner'
+    }
   }
 ];
