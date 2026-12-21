@@ -14,7 +14,16 @@ const TECH_KEYWORDS = [
   'power bi', 'looker', 'snowflake', 'spark', 'hadoop', 'pandas', 'numpy', 'scikit-learn',
   'pytorch', 'tensorflow', 'product management', 'roadmapping', 'okrs', 'kpis',
   'user research', 'a/b testing', 'wireframing', 'figma', 'ui/ux', 'design system',
-  'cybersecurity', 'security', 'oauth', 'jwt', 'compliance', 'soc2', 'hipaa', 'gdpr'
+  'cybersecurity', 'security', 'oauth', 'jwt', 'compliance', 'soc2', 'hipaa', 'gdpr',
+  'terraform', 'ansible', 'jenkins', 'github actions', 'datadog', 'prometheus', 'grafana',
+  'solidity', 'web3', 'unreal', 'unity', 'rtos', 'playwright', 'selenium', 'cypress',
+  'gaap', 'ifrs', 'sox', 'ebitda', 'dcf', 'lbo', 'm&a', 'financial modeling', 'cpa', 'cfa',
+  'salesforce', 'hubspot', 'meddpicc', 'arr', 'nrr', 'cac', 'ltv', 'roas', 'seo', 'sem',
+  'shopify', 'klaviyo', 'cro', 'csat', 'nps', 'supply chain', 'six sigma', 'lean', 'erp',
+  'sap', 'pmp', 'kanban', 'shrm', 'hris', 'adobe', 'photoshop', 'premiere', 'after effects',
+  'autocad', 'revit', 'solidworks', 'rhino', 'gd&t', 'fea', 'osha', 'epa', 'hvac', 'plc',
+  'nremt', 'acls', 'bls', 'emr', 'ehr', 'clinical trials', 'gmp', 'glp', 'fda', 'pharmd',
+  'cbt', 'dbt', 'lcsw', 'dvm', 'faa', 'grant writing', '501(c)(3)', 'revpar', 'servsafe'
 ];
 
 export function analyzeResumeATS(data: ResumeData, jobDescription?: string): ATSCheckResult {

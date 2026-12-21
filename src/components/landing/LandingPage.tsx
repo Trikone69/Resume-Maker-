@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SAMPLE_PROFILES } from '../../data/sampleProfiles';
 import { TEMPLATE_CATALOG, TEMPLATE_CATEGORIES, TemplateCategory } from '../../data/templateCatalog';
 import { TemplateId } from '../../types/resume';
@@ -51,7 +51,13 @@ import {
   ExternalLink,
   DownloadCloud,
   Smartphone,
-  Laptop
+  Laptop,
+  Mail,
+  MessageSquare,
+  Flame,
+  FolderOpen,
+  Undo2,
+  Shuffle
 } from 'lucide-react';
 
 interface Props {
@@ -61,6 +67,8 @@ interface Props {
   onPromptInstall?: () => void;
   canInstallNatively?: boolean;
   isInstalled?: boolean;
+  onOpenToolkit?: (tab: 'cover-letter' | 'interview' | 'roast') => void;
+  onOpenVault?: () => void;
 }
 
 export const LandingPage: React.FC<Props> = ({
@@ -69,11 +77,28 @@ export const LandingPage: React.FC<Props> = ({
   onSelectProfile,
   onPromptInstall,
   canInstallNatively,
-  isInstalled
+  isInstalled,
+  onOpenToolkit,
+  onOpenVault
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<TemplateCategory>('All');
   const [templateSearch, setTemplateSearch] = useState<string>('');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [heroCursor, setHeroCursor] = useState<{ x: number; y: number }>({ x: 50, y: 45 });
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Interactive ATS keyword demo state
   const [demoRole, setDemoRole] = useState<'software' | 'product' | 'finance'>('software');
@@ -163,6 +188,11 @@ export const LandingPage: React.FC<Props> = ({
     <div id="top" className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans selection:bg-fuchsia-500 selection:text-white overflow-x-hidden">
       {/* Top Navbar */}
       <nav className="border-b border-zinc-800/80 bg-black/90 backdrop-blur-xl sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between">
+        {/* Scroll Progress Neon Bar */}
+        <div
+          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-cyan-400 via-purple-500 to-lime-400 transition-[width] duration-75"
+          style={{ width: `${scrollProgress}%` }}
+        />
         <div className="flex items-center gap-3">
           <a
             href="#top"
@@ -186,6 +216,9 @@ export const LandingPage: React.FC<Props> = ({
         <div className="flex items-center gap-2 sm:gap-3">
           <a href="#templates" className="text-xs font-semibold text-zinc-300 hover:text-white hidden md:block transition">
             {TEMPLATE_CATALOG.length} Templates
+          </a>
+          <a href="#power-tools" className="text-xs font-semibold text-purple-300 hover:text-purple-200 hidden lg:block transition">
+            Power Tools
           </a>
           <a href="#app-download" className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 hidden sm:block transition">
             Get App
@@ -227,8 +260,23 @@ export const LandingPage: React.FC<Props> = ({
       </nav>
 
       {/* HERO SECTION */}
-      <section className="relative px-6 pt-16 pb-20 md:pt-24 md:pb-28 text-center max-w-6xl mx-auto flex flex-col items-center w-full">
-        {/* Subtle neon aura glow on pure black */}
+      <section
+        className="relative px-6 pt-16 pb-20 md:pt-24 md:pb-28 text-center max-w-6xl mx-auto flex flex-col items-center w-full"
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          setHeroCursor({
+            x: ((e.clientX - rect.left) / rect.width) * 100,
+            y: ((e.clientY - rect.top) / rect.height) * 100
+          });
+        }}
+      >
+        {/* Subtle cursor-follow neon aura glow on pure black */}
+        <div
+          className="absolute inset-0 pointer-events-none -z-10 transition-opacity duration-300"
+          style={{
+            background: `radial-gradient(520px circle at ${heroCursor.x}% ${heroCursor.y}%, rgba(168,85,247,0.16), rgba(34,211,238,0.08) 40%, transparent 72%)`
+          }}
+        />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] bg-gradient-to-r from-cyan-500/15 via-fuchsia-500/15 to-lime-400/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
         {/* Floating Gen-Z Aesthetic Stickers (Desktop / Tablet) — Moving + Hyperlinked */}
@@ -450,6 +498,107 @@ export const LandingPage: React.FC<Props> = ({
               >
                 {ats}
               </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* POWER TOOLS SHOWCASE */}
+      <section id="power-tools" className="px-4 sm:px-6 py-16 border-t border-zinc-800/80 bg-black">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-purple-400">
+                Built-In Career Superpowers
+              </span>
+              <StickerRizzBolt
+                href="#studio"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenToolkit ? onOpenToolkit('cover-letter') : onStartBuilding();
+                }}
+                title="Try AuraCV Power Toolkit"
+                className="-rotate-2 scale-90"
+              />
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              More Than a Resume Builder
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+              Every tool runs 100% privately in your browser—no accounts, no paywalls, zero API limits.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              {
+                title: 'Instant Cover Letter Builder',
+                desc: 'Auto-generates a tailored cover letter from your live resume with Confident, Startup, Executive, or Academic tones + white PDF print.',
+                icon: <Mail className="w-5 h-5 text-cyan-400" />,
+                cta: 'Open Generator',
+                onClick: () => (onOpenToolkit ? onOpenToolkit('cover-letter') : onStartBuilding()),
+                accent: 'hover:border-cyan-400/60'
+              },
+              {
+                title: 'Interview Prep Coach',
+                desc: 'Turns your own skills, projects, and job history into tailored STAR behavioral & technical interview questions with pro tips.',
+                icon: <MessageSquare className="w-5 h-5 text-purple-400" />,
+                cta: 'Practice Now',
+                onClick: () => (onOpenToolkit ? onOpenToolkit('interview') : onStartBuilding()),
+                accent: 'hover:border-purple-400/60'
+              },
+              {
+                title: 'Gen-Z Vibe Roast & Fit Meter',
+                desc: 'Brutally honest, motivating roast checking passive filler, missing metrics, skim time, and whether you fit cleanly on 1 page.',
+                icon: <Flame className="w-5 h-5 text-amber-400" />,
+                cta: 'Roast My Resume',
+                onClick: () => (onOpenToolkit ? onOpenToolkit('roast') : onStartBuilding()),
+                accent: 'hover:border-amber-400/60'
+              },
+              {
+                title: 'Multi-Resume Version Vault',
+                desc: 'Save unlimited tailored versions for different job applications, duplicate snapshots, see ATS scores, and swap in 1 click.',
+                icon: <FolderOpen className="w-5 h-5 text-lime-400" />,
+                cta: 'Open Vault',
+                onClick: () => (onOpenVault ? onOpenVault() : onStartBuilding()),
+                accent: 'hover:border-lime-400/60'
+              },
+              {
+                title: 'Undo / Redo + Shortcuts',
+                desc: 'Full edit history right in the Studio with Ctrl+Z / Ctrl+Y keyboard shortcuts so you can experiment fearlessly.',
+                icon: <Undo2 className="w-5 h-5 text-pink-400" />,
+                cta: 'Launch Studio',
+                onClick: onStartBuilding,
+                accent: 'hover:border-pink-400/60'
+              },
+              {
+                title: '70-Template Shuffle & Accents',
+                desc: 'Hit Shuffle in the preview bar to cycle across all 70 ATS templates live, and swap accent colors with 1-click dots.',
+                icon: <Shuffle className="w-5 h-5 text-cyan-300" />,
+                cta: 'Try Shuffle',
+                onClick: onStartBuilding,
+                accent: 'hover:border-cyan-300/60'
+              }
+            ].map((tool) => (
+              <button
+                key={tool.title}
+                type="button"
+                onClick={tool.onClick}
+                className={`text-left p-5 rounded-2xl bg-zinc-950 border border-zinc-800 ${tool.accent} transition flex flex-col justify-between gap-4 group`}
+              >
+                <div className="space-y-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-black border border-zinc-800 flex items-center justify-center group-hover:scale-110 transition">
+                    {tool.icon}
+                  </div>
+                  <h3 className="text-sm font-bold text-white group-hover:text-cyan-200 transition">
+                    {tool.title}
+                  </h3>
+                  <p className="text-xs text-zinc-400 leading-relaxed">{tool.desc}</p>
+                </div>
+                <span className="text-xs font-bold text-cyan-400 flex items-center gap-1 group-hover:translate-x-1 transition">
+                  {tool.cta} <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
             ))}
           </div>
         </div>

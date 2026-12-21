@@ -1,4 +1,4 @@
-const CACHE_NAME = 'auracv-v2.3';
+const CACHE_NAME = 'auracv-v3.0';
 
 const STATIC_ASSETS = [
   './',

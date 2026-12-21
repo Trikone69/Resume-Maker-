@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ResumeData, TemplateId, ResumeUpdateHandlers } from './types/resume';
 import { SAMPLE_PROFILES, EMPTY_RESUME_DATA } from './data/sampleProfiles';
+import { TEMPLATE_CATALOG } from './data/templateCatalog';
 import { analyzeResumeATS } from './utils/atsChecker';
+import { computeResumeStats } from './utils/careerToolkit';
 import { PersonalInfoForm } from './components/editor/PersonalInfoForm';
 import { ExperienceForm } from './components/editor/ExperienceForm';
 import { SkillsForm } from './components/editor/SkillsForm';
@@ -16,6 +18,8 @@ import { ExportModal } from './components/export/ExportModal';
 import { LandingPage } from './components/landing/LandingPage';
 import { InstallAppModal } from './components/common/InstallAppModal';
 import { BrandLogo } from './components/common/BrandLogo';
+import { CareerToolkitModal, ToolkitTab } from './components/modals/CareerToolkitModal';
+import { ResumeVaultModal, SavedResumeVersion } from './components/modals/ResumeVaultModal';
 import { usePWA } from './utils/usePWA';
 
 import {
@@ -41,7 +45,12 @@ import {
   Edit3,
   Home,
   Check,
-  DownloadCloud
+  DownloadCloud,
+  Undo2,
+  Redo2,
+  Shuffle,
+  FolderOpen,
+  Flame
 } from 'lucide-react';
 
 type EditorTab = 
@@ -56,12 +65,14 @@ type EditorTab =
 
 const LOCAL_STORAGE_KEY = 'ats_resume_data_v3';
 const JD_STORAGE_KEY = 'ats_resume_jd_v3';
+const VAULT_STORAGE_KEY = 'auracv_resume_vault_v1';
+const QUICK_ACCENTS = ['#0f172a', '#0284c7', '#4f46e5', '#059669', '#7c3aed', '#e11d48'];
 
 export const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<'studio' | 'landing'>('landing');
   const pwa = usePWA();
 
-  const [resumeData, setResumeData] = useState<ResumeData>(() => {
+  const [resumeData, setResumeDataRaw] = useState<ResumeData>(() => {
     try {
       const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
       if (saved) {
@@ -73,6 +84,66 @@ export const App: React.FC = () => {
     return SAMPLE_PROFILES[0].data;
   });
 
+  const [vaultVersions, setVaultVersions] = useState<SavedResumeVersion[]>(() => {
+    try {
+      const saved = localStorage.getItem(VAULT_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Undo / Redo history refs & counts
+  const pastRef = useRef<ResumeData[]>([]);
+  const futureRef = useRef<ResumeData[]>([]);
+  const lastSnapshotAtRef = useRef<number>(0);
+  const [historyMeta, setHistoryMeta] = useState({ canUndo: false, canRedo: false });
+
+  const syncHistoryMeta = useCallback(() => {
+    setHistoryMeta({
+      canUndo: pastRef.current.length > 0,
+      canRedo: futureRef.current.length > 0
+    });
+  }, []);
+
+  const setResumeData: React.Dispatch<React.SetStateAction<ResumeData>> = useCallback(
+    (action) => {
+      setResumeDataRaw((prev) => {
+        const next = typeof action === 'function' ? (action as (p: ResumeData) => ResumeData)(prev) : action;
+        if (next === prev) return prev;
+        const now = Date.now();
+        if (now - lastSnapshotAtRef.current > 400) {
+          pastRef.current = [...pastRef.current.slice(-29), prev];
+          lastSnapshotAtRef.current = now;
+        }
+        futureRef.current = [];
+        setTimeout(syncHistoryMeta, 0);
+        return next;
+      });
+    },
+    [syncHistoryMeta]
+  );
+
+  const handleUndo = useCallback(() => {
+    if (pastRef.current.length === 0) return;
+    setResumeDataRaw((current) => {
+      const previous = pastRef.current.pop()!;
+      futureRef.current = [current, ...futureRef.current.slice(0, 29)];
+      setTimeout(syncHistoryMeta, 0);
+      return previous;
+    });
+  }, [syncHistoryMeta]);
+
+  const handleRedo = useCallback(() => {
+    if (futureRef.current.length === 0) return;
+    setResumeDataRaw((current) => {
+      const next = futureRef.current.shift()!;
+      pastRef.current = [...pastRef.current.slice(-29), current];
+      setTimeout(syncHistoryMeta, 0);
+      return next;
+    });
+  }, [syncHistoryMeta]);
+
   const [jobDescription, setJobDescription] = useState<string>(() => {
     return localStorage.getItem(JD_STORAGE_KEY) || '';
   });
@@ -81,6 +152,9 @@ export const App: React.FC = () => {
   const [zoomScale, setZoomScale] = useState<number>(0.85);
   const [isATSModalOpen, setIsATSModalOpen] = useState<boolean>(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
+  const [isToolkitModalOpen, setIsToolkitModalOpen] = useState<boolean>(false);
+  const [toolkitInitialTab, setToolkitInitialTab] = useState<ToolkitTab>('cover-letter');
+  const [isVaultModalOpen, setIsVaultModalOpen] = useState<boolean>(false);
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
   const [selectedProfileId, setSelectedProfileId] = useState<string>('software-engineer');
   const [isDirectEditingEnabled, setIsDirectEditingEnabled] = useState<boolean>(true);
@@ -95,11 +169,81 @@ export const App: React.FC = () => {
   }, [resumeData]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(vaultVersions));
+    } catch (e) {
+      console.error('Failed to save vault', e);
+    }
+  }, [vaultVersions]);
+
+  useEffect(() => {
     localStorage.setItem(JD_STORAGE_KEY, jobDescription);
   }, [jobDescription]);
 
-  // Real-time ATS Calculation
+  // Keyboard shortcuts for Undo / Redo inside Studio
+  useEffect(() => {
+    if (currentView !== 'studio') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTextField =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable);
+      if (isTextField) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) handleRedo();
+        else handleUndo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        handleRedo();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [currentView, handleUndo, handleRedo]);
+
+  // Real-time ATS Calculation & Stats
   const atsResult = analyzeResumeATS(resumeData, jobDescription);
+  const resumeStats = computeResumeStats(resumeData);
+
+  const openToolkit = (tab: ToolkitTab = 'cover-letter') => {
+    setToolkitInitialTab(tab);
+    setCurrentView('studio');
+    setIsToolkitModalOpen(true);
+  };
+
+  const handleSaveVaultVersion = (name: string) => {
+    const newVersion: SavedResumeVersion = {
+      id: `ver-${Date.now()}`,
+      name,
+      updatedAt: new Date().toISOString(),
+      data: JSON.parse(JSON.stringify(resumeData))
+    };
+    setVaultVersions((prev) => [newVersion, ...prev]);
+  };
+
+  const handleDuplicateVaultVersion = (version: SavedResumeVersion) => {
+    const copy: SavedResumeVersion = {
+      id: `ver-${Date.now()}`,
+      name: `${version.name} (Copy)`,
+      updatedAt: new Date().toISOString(),
+      data: JSON.parse(JSON.stringify(version.data))
+    };
+    setVaultVersions((prev) => [copy, ...prev]);
+  };
+
+  const handleShuffleTemplate = () => {
+    const candidates = TEMPLATE_CATALOG.filter((t) => t.id !== resumeData.customization.template);
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    if (pick) {
+      setResumeData((prev) => ({
+        ...prev,
+        customization: { ...prev.customization, template: pick.id }
+      }));
+    }
+  };
 
   const handlePrint = () => {
     window.print();
@@ -269,6 +413,11 @@ export const App: React.FC = () => {
           onPromptInstall={pwa.promptInstall}
           canInstallNatively={pwa.canInstallNatively}
           isInstalled={pwa.isInstalled}
+          onOpenToolkit={openToolkit}
+          onOpenVault={() => {
+            setCurrentView('studio');
+            setIsVaultModalOpen(true);
+          }}
         />
       ) : (
         <div className="min-h-screen flex flex-col bg-black text-zinc-100 font-sans print:bg-white print:p-0 print:m-0">
@@ -330,6 +479,33 @@ export const App: React.FC = () => {
             {atsResult.jobMatchScore !== undefined && (
               <span className="hidden md:inline text-[10px] bg-black/70 px-1.5 py-0.5 rounded">
                 JD Match: {atsResult.jobMatchScore}%
+              </span>
+            )}
+          </button>
+
+          {/* Power Toolkit Button (Cover Letter, Interview Prep, Roast) */}
+          <button
+            type="button"
+            onClick={() => openToolkit('cover-letter')}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-zinc-950 hover:bg-zinc-900 text-purple-300 border border-purple-500/40 rounded-lg text-xs font-semibold transition"
+            title="Open Cover Letter Generator, Interview Coach & Vibe Roast"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+            <span className="hidden md:inline">Toolkit</span>
+          </button>
+
+          {/* Resume Vault Button */}
+          <button
+            type="button"
+            onClick={() => setIsVaultModalOpen(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-zinc-950 hover:bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-lg text-xs font-semibold transition"
+            title="Save & switch between multiple resume versions"
+          >
+            <FolderOpen className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden xl:inline">Vault</span>
+            {vaultVersions.length > 0 && (
+              <span className="text-[10px] px-1.5 rounded-full bg-zinc-800 text-amber-300 font-bold">
+                {vaultVersions.length}
               </span>
             )}
           </button>
@@ -526,8 +702,8 @@ export const App: React.FC = () => {
         >
           {/* Preview Toolbar */}
           <div className="no-print px-4 py-2 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between flex-wrap gap-2 text-xs">
-            {/* Direct Editing Indicator / Toggle */}
-            <div className="flex items-center gap-2">
+            {/* Direct Editing Indicator / Toggle + Quick Actions */}
+            <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={() => setIsDirectEditingEnabled(!isDirectEditingEnabled)}
@@ -542,15 +718,72 @@ export const App: React.FC = () => {
                 <span>{isDirectEditingEnabled ? 'Click-to-Type: ON' : 'Direct Edit: OFF'}</span>
               </button>
 
-              <span className="text-zinc-700">|</span>
+              {/* Undo / Redo */}
+              <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                <button
+                  type="button"
+                  onClick={handleUndo}
+                  disabled={!historyMeta.canUndo}
+                  className="p-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-30 transition"
+                  title="Undo (Ctrl+Z)"
+                >
+                  <Undo2 className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleRedo}
+                  disabled={!historyMeta.canRedo}
+                  className="p-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 disabled:opacity-30 border-l border-zinc-800 transition"
+                  title="Redo (Ctrl+Y)"
+                >
+                  <Redo2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
 
-              <span className="text-zinc-400">Template:</span>
-              <span className="font-bold text-cyan-400 capitalize">
-                {resumeData.customization.template.replace('-', ' ')}
-              </span>
-              <span className="text-zinc-500 uppercase font-mono text-[10px]">
-                ({resumeData.customization.paperSize})
-              </span>
+              {/* Shuffle 70 Templates */}
+              <button
+                type="button"
+                onClick={handleShuffleTemplate}
+                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 hover:text-lime-300 text-[11px] font-semibold transition"
+                title="Randomly switch across all 70 templates"
+              >
+                <Shuffle className="w-3 h-3 text-lime-400" />
+                <span className="hidden sm:inline">Shuffle</span>
+              </button>
+
+              {/* Quick Accent Dots */}
+              <div className="hidden xl:flex items-center gap-1 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1">
+                {QUICK_ACCENTS.map((hex) => (
+                  <button
+                    key={hex}
+                    type="button"
+                    onClick={() =>
+                      setResumeData((prev) => ({
+                        ...prev,
+                        customization: { ...prev.customization, accentColor: hex }
+                      }))
+                    }
+                    className={`w-3.5 h-3.5 rounded-full border transition hover:scale-125 ${
+                      resumeData.customization.accentColor.toLowerCase() === hex
+                        ? 'border-white scale-110'
+                        : 'border-zinc-700'
+                    }`}
+                    style={{ backgroundColor: hex }}
+                    title={`Set accent color ${hex}`}
+                  />
+                ))}
+              </div>
+
+              {/* Live Word Count & 1-Page Fit Pill */}
+              <button
+                type="button"
+                onClick={() => openToolkit('roast')}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10.5px] font-bold transition"
+                title="Open Gen-Z Vibe Roast & 1-Page Fit Meter"
+              >
+                <Flame className="w-3 h-3" />
+                <span>{resumeStats.wordCount}w • {resumeStats.pageEstimate}</span>
+              </button>
             </div>
 
             {/* Zoom Controls */}
@@ -627,6 +860,26 @@ export const App: React.FC = () => {
         onPromptInstall={pwa.promptInstall}
         canInstallNatively={pwa.canInstallNatively}
         isInstalled={pwa.isInstalled}
+      />
+
+      <CareerToolkitModal
+        isOpen={isToolkitModalOpen}
+        initialTab={toolkitInitialTab}
+        onClose={() => setIsToolkitModalOpen(false)}
+        data={resumeData}
+        atsResult={atsResult}
+        jobDescription={jobDescription}
+      />
+
+      <ResumeVaultModal
+        isOpen={isVaultModalOpen}
+        onClose={() => setIsVaultModalOpen(false)}
+        currentData={resumeData}
+        versions={vaultVersions}
+        onSaveVersion={handleSaveVaultVersion}
+        onLoadVersion={(ver) => setResumeData(JSON.parse(JSON.stringify(ver.data)))}
+        onDeleteVersion={(id) => setVaultVersions((prev) => prev.filter((v) => v.id !== id))}
+        onDuplicateVersion={handleDuplicateVaultVersion}
       />
     </>
   );
