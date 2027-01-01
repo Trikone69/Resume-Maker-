@@ -139,6 +139,24 @@ export const InstallAppModal: React.FC<Props> = ({
             </div>
           )}
 
+          {/* Direct Android APK Download */}
+          <div className="p-3.5 rounded-xl bg-zinc-950 border border-lime-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <div className="text-xs font-bold text-lime-300">Prefer a real Android .APK file?</div>
+              <p className="text-[11px] text-zinc-400">
+                Download and install directly on any Android phone (or transfer via USB / WhatsApp / Drive).
+              </p>
+            </div>
+            <a
+              href="https://github.com/Trikone69/Resume-Maker-/releases/tag/latest-apk"
+              target="_blank"
+              rel="noreferrer"
+              className="px-3.5 py-2 rounded-lg bg-lime-400 hover:bg-lime-300 text-black font-black text-xs text-center shrink-0 transition"
+            >
+              Download APK
+            </a>
+          </div>
+
           {/* Cross Platform Support Badges */}
           <div className="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px] text-zinc-400">
             <span>Supported Platforms:</span>

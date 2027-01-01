@@ -1128,15 +1128,25 @@ export const LandingPage: React.FC<Props> = ({
                 </ul>
               </div>
 
-              {onPromptInstall && (
-                <button
-                  type="button"
-                  onClick={onPromptInstall}
-                  className="w-full py-2.5 bg-gradient-to-r from-purple-500 to-fuchsia-600 hover:brightness-110 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
+              <div className="flex flex-col gap-2">
+                {onPromptInstall && (
+                  <button
+                    type="button"
+                    onClick={onPromptInstall}
+                    className="w-full py-2.5 bg-gradient-to-r from-purple-500 to-fuchsia-600 hover:brightness-110 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
+                  >
+                    <DownloadCloud className="w-4 h-4" /> Install Mobile App (Instant PWA)
+                  </button>
+                )}
+                <a
+                  href="https://github.com/Trikone69/Resume-Maker-/releases/tag/latest-apk"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-lime-300 border border-lime-400/40 font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition"
                 >
-                  <DownloadCloud className="w-4 h-4" /> Install Mobile App
-                </button>
-              )}
+                  <Smartphone className="w-4 h-4" /> Download Android .APK (Direct)
+                </a>
+              </div>
             </div>
           </div>
         </div>

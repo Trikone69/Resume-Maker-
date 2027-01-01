@@ -2,7 +2,7 @@
   "appId": "com.trikone.auracv",
   "appName": "AuraCV",
   "webDir": "dist",
-  "bundledWebRuntime": false,
+  "backgroundColor": "#000000",
   "server": {
     "androidScheme": "https"
   }
