@@ -1071,15 +1071,25 @@ export const LandingPage: React.FC<Props> = ({
                 </ul>
               </div>
 
-              {onPromptInstall && (
-                <button
-                  type="button"
-                  onClick={onPromptInstall}
-                  className="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
+              <div className="flex flex-col gap-2">
+                {onPromptInstall && (
+                  <button
+                    type="button"
+                    onClick={onPromptInstall}
+                    className="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-md"
+                  >
+                    <DownloadCloud className="w-4 h-4" /> Install Desktop App (Instant PWA)
+                  </button>
+                )}
+                <a
+                  href="https://github.com/Trikone69/Resume-Maker-/releases/tag/latest-windows"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-cyan-300 border border-cyan-400/40 font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition"
                 >
-                  <DownloadCloud className="w-4 h-4" /> Install Desktop App
-                </button>
-              )}
+                  <Laptop className="w-4 h-4" /> Download Windows .EXE (Direct)
+                </a>
+              </div>
             </div>
 
             {/* Mobile Card */}

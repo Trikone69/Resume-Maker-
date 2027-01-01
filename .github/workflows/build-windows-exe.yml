@@ -1,0 +1,63 @@
+name: Build Windows Desktop App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Install Electron packaging tools
+        run: npm install --no-save electron@31 electron-builder@24
+
+      - name: Point package.json main entry to Electron entrypoint for build
+        shell: node {0}
+        run: |
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          pkg.main = 'electron/main.cjs';
+          pkg.author = 'Trikone69';
+          pkg.description = 'AuraCV — Gen-Z ATS Resume Studio';
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));
+
+      - name: Package portable Windows EXE
+        run: npx electron-builder --win portable --config electron-builder.json
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuraCV-Windows-EXE
+          path: release/AuraCV-Windows.exe
+
+      - name: Publish AuraCV-Windows.exe to GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest-windows >/dev/null 2>&1; then
+            gh release upload latest-windows release/AuraCV-Windows.exe --clobber
+          else
+            gh release create latest-windows release/AuraCV-Windows.exe \
+              --title "AuraCV Windows Desktop App (Latest .EXE)" \
+              --notes "Native standalone Windows application for AuraCV — Gen-Z ATS Resume Studio. Download AuraCV-Windows.exe and double-click to launch!"
+          fi
